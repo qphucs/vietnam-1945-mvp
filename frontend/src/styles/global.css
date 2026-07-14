@@ -11,6 +11,7 @@
   --surface-dim: #dcd9d9;
   --surface-container: #f0eded;
   --surface-container-high: #eae8e7;
+
   --on-surface: #1b1c1c;
   --on-surface-variant: #5a403e;
 
@@ -21,12 +22,13 @@
   --secondary: #705d00;
   --secondary-container: #fcd400;
 
-  --tertiary: #564122;
-  --tertiary-container: #6f5837;
-
   --outline: #8e706d;
   --paper: #fbf9f8;
   --pixel-black: #1b1c1c;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -47,9 +49,13 @@ a {
   text-decoration: none;
 }
 
+button,
+input {
+  font-family: inherit;
+}
+
 button {
   cursor: pointer;
-  font-family: inherit;
 }
 
 button:disabled {
@@ -69,20 +75,6 @@ button:disabled {
   padding: 32px;
 }
 
-.card {
-  background: #fffaf0;
-  border: 2px solid #b71c1c;
-  border-radius: 12px;
-  padding: 24px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.title {
-  color: #b71c1c;
-  margin-bottom: 12px;
-}
-
 .actions {
   display: flex;
   gap: 12px;
@@ -90,21 +82,8 @@ button:disabled {
   margin-top: 24px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #b71c1c;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-weight: bold;
-}
-
-.btn-secondary {
-  background: #f5c542;
-  color: #2b2118;
+.full-width {
+  width: 100%;
 }
 
 /* =========================
@@ -115,13 +94,14 @@ button:disabled {
   position: sticky;
   top: 0;
   z-index: 10;
-  height: 68px;
+  min-height: 68px;
   padding: 0 32px;
   background: #8f1616;
   color: #fff8dc;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 18px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
@@ -130,7 +110,7 @@ button:disabled {
   align-items: center;
   gap: 10px;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.5px;
 }
 
@@ -142,12 +122,13 @@ button:disabled {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .nav-link {
   padding: 9px 14px;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 800;
   color: #fff8dc;
   transition: 0.2s;
 }
@@ -162,109 +143,16 @@ button:disabled {
 }
 
 /* =========================
-   TIMELINE UI
+   HERITAGE / STITCH STYLE
 ========================= */
 
-.eyebrow {
-  margin: 0 0 8px;
-  color: #8f1616;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 13px;
+.paper-panel {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(27, 28, 28, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 28, 28, 0.025) 1px, transparent 1px);
+  background-size: 12px 12px;
 }
-
-.section-header {
-  margin-bottom: 28px;
-}
-
-.timeline-wrapper {
-  max-width: 1050px;
-}
-
-.timeline-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  position: relative;
-}
-
-.event-card {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 18px;
-  padding: 18px;
-  border: 2px solid #d6b36a;
-  border-radius: 16px;
-  background: #fffdf5;
-  box-shadow: 0 8px 20px rgba(80, 48, 16, 0.08);
-  transition: 0.2s;
-}
-
-.event-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(80, 48, 16, 0.14);
-}
-
-.event-card.locked {
-  opacity: 0.58;
-  filter: grayscale(0.2);
-}
-
-.event-date {
-  background: #8f1616;
-  color: #fff8dc;
-  border-radius: 12px;
-  padding: 14px;
-  font-weight: 800;
-  text-align: center;
-  height: fit-content;
-}
-
-.event-content h3 {
-  margin: 0;
-  color: #3a2410;
-}
-
-.event-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-.event-status {
-  font-size: 13px;
-  font-weight: 800;
-  padding: 6px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.status-open {
-  background: #e8f5d0;
-  color: #356400;
-}
-
-.status-locked {
-  background: #eee0cc;
-  color: #7a5a35;
-}
-
-.event-meta {
-  margin-top: 10px;
-  color: #6b4a2b;
-  font-weight: 600;
-}
-
-.event-actions {
-  margin-top: 16px;
-}
-
-/* =========================
-   STITCH / HERITAGE PIXEL STYLE
-========================= */
 
 .pixel-panel {
   background: var(--surface);
@@ -278,14 +166,6 @@ button:disabled {
 
 .pixel-shadow {
   box-shadow: 4px 4px 0 var(--pixel-black);
-}
-
-.paper-panel {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(rgba(27, 28, 28, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(27, 28, 28, 0.025) 1px, transparent 1px);
-  background-size: 12px 12px;
 }
 
 .stitch-card {
@@ -303,7 +183,7 @@ button:disabled {
   border: 2px solid var(--pixel-black);
   padding: 5px 10px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -344,17 +224,50 @@ button:disabled {
   color: #221b00;
 }
 
+.stitch-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .document-text {
   font-family: "Courier Prime", monospace;
   line-height: 1.6;
 }
 
-.map-grid {
-  background-color: #d2b48c;
-  background-image:
-    linear-gradient(rgba(27, 28, 28, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(27, 28, 28, 0.12) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* =========================
+   FALLBACK OLD CLASSES
+========================= */
+
+.card {
+  background: #fffaf0;
+  border: 3px solid var(--pixel-black);
+  box-shadow: 5px 5px 0 var(--pixel-black);
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.title {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-container);
+  color: white;
+  border: 3px solid var(--pixel-black);
+  box-shadow: 4px 4px 0 var(--pixel-black);
+  padding: 10px 16px;
+  font-weight: 900;
+}
+
+.btn-secondary {
+  background: var(--secondary-container);
+  color: #221b00;
 }
 
 /* =========================
@@ -366,989 +279,18 @@ button:disabled {
     height: auto;
     padding: 16px;
     flex-direction: column;
-    gap: 12px;
+    align-items: flex-start;
   }
 
   .nav {
-    flex-wrap: wrap;
-    justify-content: center;
+    width: 100%;
   }
 
   .page {
     padding: 20px;
   }
-}
 
-@media (max-width: 700px) {
-  .event-card {
-    grid-template-columns: 1fr;
-  }
-
-  .event-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .event-date {
-    text-align: left;
-  }
-  /* =========================
-   HOME PAGE
-========================= */
-
-  .home-page {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .home-hero {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 42px;
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 32px;
-    align-items: center;
-  }
-
-  .home-title {
-    margin: 18px 0;
-    font-size: clamp(38px, 6vw, 72px);
-    line-height: 0.95;
-    color: var(--primary);
-    text-transform: uppercase;
-    font-weight: 900;
-    letter-spacing: -1px;
-  }
-
-  .home-description {
-    max-width: 680px;
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--on-surface-variant);
-  }
-
-  .home-poster {
-    min-height: 320px;
-    background:
-      linear-gradient(rgba(143, 0, 13, 0.18), rgba(143, 0, 13, 0.18)),
-      linear-gradient(135deg, #fcd400 0%, #fffdf5 48%, #b22222 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 24px;
-    text-align: center;
-  }
-
-  .poster-badge {
-    align-self: flex-end;
-    background: var(--primary);
-    color: white;
-    border: 3px solid var(--pixel-black);
-    padding: 8px 12px;
-    font-weight: 900;
-  }
-
-  .poster-scene {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    font-size: 54px;
-  }
-
-  .home-poster p {
-    margin: 0;
-    font-family: "Courier Prime", monospace;
-    font-weight: 700;
-    color: var(--pixel-black);
-  }
-
-  .home-features {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  .home-features h3 {
-    margin-top: 0;
-    color: var(--primary);
-  }
-
-  /* Timeline Stitch Update */
-
-  .timeline-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .timeline-wrapper {
-    width: 100%;
-    max-width: 1080px;
-  }
-
-  .event-date {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border: 3px solid var(--pixel-black);
-    border-radius: 0;
-  }
-
-  .event-date span {
-    font-size: 12px;
-    text-transform: uppercase;
-  }
-
-  .event-date strong {
-    font-size: 16px;
-  }
-
-  @media (max-width: 900px) {
-    .home-hero {
-      grid-template-columns: 1fr;
-    }
-
-    .home-features {
-      grid-template-columns: 1fr;
-    }
-  }
-  /* =========================
-   EVENT DETAIL PAGE
-========================= */
-
-  .event-detail-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .event-detail-grid {
-    width: 100%;
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    gap: 24px;
-  }
-
-  .event-document {
-    min-height: 520px;
-  }
-
-  .event-info-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 18px 0;
-    font-weight: 800;
-    color: var(--on-surface-variant);
-  }
-
-  .event-description {
-    margin-top: 18px;
+  .stitch-card {
     padding: 18px;
-    background: #fffaf0;
-    border-left: 6px solid var(--primary);
-  }
-
-  .event-warning {
-    margin-top: 20px;
-    padding: 16px;
-    background: #fff3c4;
-  }
-
-  .event-warning p {
-    margin-bottom: 0;
-  }
-
-  .event-side {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .side-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 14px;
-  }
-
-  .npc-mini-card,
-  .quest-mini-card {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px;
-    background: #fffaf0;
-    border: 2px solid var(--pixel-black);
-    box-shadow: 3px 3px 0 var(--pixel-black);
-  }
-
-  .npc-mini-card:hover {
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 var(--pixel-black);
-  }
-
-  .npc-avatar {
-    font-size: 28px;
-  }
-
-  .npc-mini-card p,
-  .quest-mini-card p {
-    margin: 4px 0 0;
-    color: var(--on-surface-variant);
-  }
-
-  .quest-mini-card {
-    display: block;
-  }
-
-  .quest-mini-card span {
-    display: inline-block;
-    margin-top: 8px;
-    font-weight: 900;
-    color: var(--primary);
-  }
-
-  /* =========================
-   MAP PAGE
-========================= */
-
-  .map-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .map-layout {
-    width: 100%;
-    max-width: 1280px;
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 24px;
-  }
-
-  .map-main {
-    min-height: 680px;
-  }
-
-  .map-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .map-header h1 {
-    margin-bottom: 6px;
-  }
-
-  .game-map {
-    position: relative;
-    min-height: 440px;
-    overflow: hidden;
-    background-color: #d2b48c;
-  }
-
-  .map-zone {
-    position: absolute;
-    padding: 10px 14px;
-    background: rgba(255, 250, 240, 0.88);
-    border: 2px solid var(--pixel-black);
-    font-weight: 900;
-    font-size: 13px;
-  }
-
-  .zone-center {
-    left: 44%;
-    top: 45%;
-  }
-
-  .zone-left {
-    left: 28px;
-    top: 30px;
-  }
-
-  .zone-right {
-    right: 28px;
-    bottom: 30px;
-  }
-
-  .player-token,
-  .npc-token,
-  .quest-token {
-    position: absolute;
-    background: #fffdf5;
-    border: 3px solid var(--pixel-black);
-    box-shadow: 4px 4px 0 var(--pixel-black);
-    padding: 10px 12px;
-    font-weight: 900;
-  }
-
-  .player-token {
-    left: 90px;
-    bottom: 120px;
-  }
-
-  .npc-token {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .npc-token-1 {
-    right: 110px;
-    top: 100px;
-  }
-
-  .npc-token-2 {
-    right: 250px;
-    top: 210px;
-  }
-
-  .npc-token-3 {
-    left: 260px;
-    top: 150px;
-  }
-
-  .quest-token-1 {
-    left: 42%;
-    bottom: 70px;
-    background: #fff3c4;
-  }
-
-  .quest-token-2 {
-    left: 52%;
-    top: 75px;
-    background: #fff3c4;
-  }
-
-  .quest-token-3 {
-    right: 70px;
-    bottom: 140px;
-    background: #fff3c4;
-  }
-
-  .map-side {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  @media (max-width: 1000px) {
-    .event-detail-grid,
-    .map-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .map-main {
-      min-height: auto;
-    }
-
-    .game-map {
-      min-height: 380px;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .map-header {
-      flex-direction: column;
-    }
-
-    .player-token,
-    .npc-token,
-    .quest-token,
-    .map-zone {
-      font-size: 12px;
-      padding: 8px;
-    }
-  }
-  /* =========================
-   CHAT PAGE
-========================= */
-
-  .chat-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .chat-layout {
-    width: 100%;
-    max-width: 1280px;
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 24px;
-  }
-
-  .chat-profile {
-    min-height: 620px;
-  }
-
-  .chat-avatar {
-    width: 120px;
-    height: 120px;
-    margin: 20px 0;
-    background: #fff3c4;
-    display: grid;
-    place-items: center;
-    font-size: 64px;
-  }
-
-  .vertical-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .chat-main {
-    min-height: 620px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .chat-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-
-  .suggestion-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .suggestion-row button {
-    background: #fff3c4;
-    border: 2px solid var(--pixel-black);
-    box-shadow: 3px 3px 0 var(--pixel-black);
-    padding: 8px 10px;
-    font-weight: 800;
-  }
-
-  .chat-box {
-    flex: 1;
-    min-height: 340px;
-    background: #fffaf0;
-    border: 3px solid var(--pixel-black);
-    padding: 18px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .message-bubble {
-    max-width: 78%;
-    border: 2px solid var(--pixel-black);
-    box-shadow: 3px 3px 0 var(--pixel-black);
-    padding: 12px 14px;
-  }
-
-  .message-bubble p {
-    margin: 6px 0 0;
-    line-height: 1.5;
-  }
-
-  .npc-message {
-    background: #ffffff;
-    align-self: flex-start;
-  }
-
-  .user-message {
-    background: #fcd400;
-    align-self: flex-end;
-  }
-
-  .chat-input-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 16px;
-  }
-
-  .chat-input-row input {
-    flex: 1;
-    border: 3px solid var(--pixel-black);
-    padding: 12px 14px;
-    font-family: inherit;
-    font-weight: 700;
-    background: #fffdf5;
-  }
-
-  /* =========================
-   QUEST PAGE
-========================= */
-
-  .quest-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .quest-layout {
-    width: 100%;
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: 1fr 330px;
-    gap: 24px;
-  }
-
-  .quest-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin: 22px 0;
-  }
-
-  .quest-summary div {
-    background: #fff3c4;
-    border: 3px solid var(--pixel-black);
-    box-shadow: 4px 4px 0 var(--pixel-black);
-    padding: 14px;
-  }
-
-  .quest-summary strong {
-    display: block;
-    font-size: 26px;
-    color: var(--primary);
-  }
-
-  .quest-summary span {
-    font-weight: 800;
-  }
-
-  .quest-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .quest-card {
-    background: #fffdf5;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    gap: 16px;
-    box-shadow: 4px 4px 0 var(--pixel-black);
-  }
-
-  .quest-card.locked {
-    opacity: 0.55;
-    filter: grayscale(0.2);
-  }
-
-  .quest-number {
-    width: 56px;
-    height: 56px;
-    background: var(--primary);
-    color: white;
-    display: grid;
-    place-items: center;
-    border: 3px solid var(--pixel-black);
-    font-weight: 900;
-  }
-
-  .quest-content h3 {
-    margin: 0 0 8px;
-  }
-
-  .quest-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-  }
-
-  .quest-meta span {
-    background: #fcd400;
-    border: 2px solid var(--pixel-black);
-    padding: 6px 10px;
-    font-weight: 900;
-  }
-
-  .quest-side ol {
-    padding-left: 20px;
-  }
-
-  .quest-side li {
-    margin-bottom: 10px;
-  }
-
-  @media (max-width: 1000px) {
-    .chat-layout,
-    .quest-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .chat-profile,
-    .chat-main {
-      min-height: auto;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .chat-header,
-    .chat-input-row {
-      flex-direction: column;
-    }
-
-    .message-bubble {
-      max-width: 100%;
-    }
-
-    .quest-summary {
-      grid-template-columns: 1fr;
-    }
-
-    .quest-card {
-      grid-template-columns: 1fr;
-    }
-  }
-  /* =========================
-   PROGRESS PAGE
-========================= */
-
-  .progress-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .progress-layout {
-    width: 100%;
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: 1fr 330px;
-    gap: 24px;
-  }
-
-  .progress-bar {
-    height: 28px;
-    background: #fffdf5;
-    margin: 24px 0 10px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--primary-container);
-  }
-
-  .progress-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin: 24px 0;
-  }
-
-  .progress-stats div {
-    background: #fff3c4;
-    border: 3px solid var(--pixel-black);
-    box-shadow: 4px 4px 0 var(--pixel-black);
-    padding: 16px;
-  }
-
-  .progress-stats strong {
-    display: block;
-    color: var(--primary);
-    font-size: 30px;
-  }
-
-  .progress-stats span {
-    font-weight: 800;
-  }
-
-  .journal-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .journal-card {
-    background: #fffdf5;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 16px;
-    box-shadow: 4px 4px 0 var(--pixel-black);
-  }
-
-  .journal-date {
-    background: var(--primary);
-    color: white;
-    border: 3px solid var(--pixel-black);
-    padding: 12px;
-    font-weight: 900;
-    text-align: center;
-    height: fit-content;
-  }
-
-  .journal-card h3 {
-    margin: 0 0 8px;
-  }
-
-  .journal-card p {
-    margin: 0 0 8px;
-  }
-
-  .completed-quest {
-    background: #fffaf0;
-    border: 2px solid var(--pixel-black);
-    box-shadow: 3px 3px 0 var(--pixel-black);
-    padding: 12px;
-    margin-top: 12px;
-  }
-
-  .completed-quest p {
-    margin: 6px 0 0;
-    color: var(--primary);
-    font-weight: 900;
-  }
-
-  /* =========================
-   ENDING PAGE
-========================= */
-
-  .ending-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .ending-card {
-    width: 100%;
-    max-width: 980px;
-    padding: 42px;
-    text-align: center;
-  }
-
-  .ending-title {
-    margin: 18px 0;
-    color: var(--primary);
-    font-size: clamp(38px, 6vw, 72px);
-    line-height: 0.95;
-    text-transform: uppercase;
-    font-weight: 900;
-  }
-
-  .ending-text {
-    max-width: 760px;
-    margin: 0 auto;
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--on-surface-variant);
-  }
-
-  .ending-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin: 28px 0;
-  }
-
-  .ending-stats div {
-    background: #fff3c4;
-    border: 3px solid var(--pixel-black);
-    box-shadow: 4px 4px 0 var(--pixel-black);
-    padding: 18px;
-  }
-
-  .ending-stats strong {
-    display: block;
-    color: var(--primary);
-    font-size: 38px;
-  }
-
-  .ending-stats span {
-    font-weight: 900;
-  }
-
-  .ending-poster {
-    background:
-      linear-gradient(rgba(143, 0, 13, 0.16), rgba(143, 0, 13, 0.16)),
-      linear-gradient(135deg, #fcd400 0%, #fffdf5 50%, #b22222 100%);
-    padding: 30px;
-    margin: 24px auto;
-    max-width: 620px;
-  }
-
-  .ending-poster div {
-    font-size: 58px;
-  }
-
-  .ending-poster h2 {
-    margin: 12px 0;
-    color: var(--pixel-black);
-  }
-
-  .ending-poster p {
-    margin: 0;
-    font-family: "Courier Prime", monospace;
-    font-weight: 700;
-  }
-
-  .ending-actions {
-    justify-content: center;
-  }
-
-  /* =========================
-   SETTINGS PAGE
-========================= */
-
-  .settings-page {
-    display: flex;
-    justify-content: center;
-  }
-
-  .settings-layout {
-    width: 100%;
-    max-width: 1080px;
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 24px;
-  }
-
-  .setting-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 24px;
-  }
-
-  .setting-item {
-    background: #fffdf5;
-    box-shadow: 4px 4px 0 var(--pixel-black);
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .setting-item strong {
-    color: var(--primary);
-  }
-
-  .setting-item p {
-    margin: 6px 0 0;
-    color: var(--on-surface-variant);
-  }
-
-  .setting-toggle {
-    background: #fcd400;
-    border: 3px solid var(--pixel-black);
-    box-shadow: 3px 3px 0 var(--pixel-black);
-    padding: 8px 12px;
-    font-weight: 900;
-  }
-
-  .settings-side ul {
-    padding-left: 20px;
-  }
-
-  .settings-side li {
-    margin-bottom: 10px;
-  }
-
-  /* =========================
-   RESPONSIVE FINAL GROUP
-========================= */
-
-  @media (max-width: 1000px) {
-    .progress-layout,
-    .settings-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .progress-stats,
-    .ending-stats {
-      grid-template-columns: 1fr;
-    }
-
-    .journal-card {
-      grid-template-columns: 1fr;
-    }
-
-    .setting-item {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-  .quest-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .stitch-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .progress-bar {
-    width: 100%;
-    height: 24px;
-    background: #f8f0d8;
-    overflow: hidden;
-    margin: 16px 0 8px;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #8f000d, #f2b705);
-  }
-  .event-card.locked {
-    opacity: 0.65;
-    filter: grayscale(0.45);
-  }
-
-  .event-card.locked h2,
-  .event-card.locked p {
-    color: #6f6252;
-  }
-
-  .event-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .ending-wrapper {
-    width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-  }
-
-  .ending-hero {
-    text-align: center;
-  }
-
-  .ending-text {
-    max-width: 760px;
-    margin: 18px auto;
-    font-size: 18px;
-    line-height: 1.8;
-  }
-
-  .ending-banner {
-    max-width: 720px;
-    margin: 24px auto;
-    padding: 22px;
-    background: linear-gradient(135deg, #8f000d, #f2b705);
-    color: #fffdf5;
-    font-size: 24px;
-    font-weight: 900;
-    box-shadow: 6px 6px 0 var(--pixel-black);
-  }
-
-  .ending-banner.locked {
-    background: #6f6252;
   }
 }
