@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProgress } from "../services/progressService";
+import "../styles/ending.css";
 
 function EndingPage() {
   const [progress, setProgress] = useState(null);
@@ -51,69 +52,99 @@ function EndingPage() {
   }
 
   const isCompleted = progress.totalPoints >= 100;
+  const progressPercent = Math.min(progress.totalPoints, 100);
 
   return (
     <main className="page ending-page paper-panel">
-      <section className="ending-wrapper">
-        <div className="ending-hero stitch-card">
+      <section className="ending-screen-layout">
+        <article
+          className={`ending-final-card stitch-card ${
+            isCompleted ? "completed" : "locked"
+          }`}
+        >
           <span className="stitch-label">
-            {isCompleted ? "Hành trình hoàn thành" : "Hành trình chưa hoàn tất"}
+            {isCompleted ? "Final Mission Complete" : "Final Mission Locked"}
           </span>
 
-          <h1 className="stitch-title">
-            {isCompleted
-              ? "Tuyên ngôn Độc lập — 2/9/1945"
-              : "Bạn chưa sẵn sàng đến ngày 2/9/1945"}
+          <h1 className="ending-final-title">
+            {isCompleted ? "Tuyên ngôn Độc lập" : "Hành trình chưa hoàn tất"}
           </h1>
 
-          {isCompleted ? (
-            <>
-              <p className="ending-text">
-                Bạn đã hoàn thành các nhiệm vụ quan trọng, tìm hiểu những mốc
-                lịch sử chính của Cách mạng tháng Tám và sẵn sàng bước đến thời
-                khắc Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng
-                trường Ba Đình.
-              </p>
+          <p className="ending-final-subtitle">
+            {isCompleted
+              ? "Bạn đã hoàn thành hành trình học lịch sử Việt Nam 1945 và mở khóa thời khắc ngày 2/9."
+              : "Bạn cần hoàn thành thêm nhiệm vụ để đủ điều kiện mở khóa màn kết thúc."}
+          </p>
 
-              <div className="ending-banner pixel-border">
-                🇻🇳 Nước Việt Nam Dân chủ Cộng hòa ra đời
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="ending-text">
-                Bạn cần hoàn thành thêm nhiệm vụ để hiểu rõ hơn bối cảnh, nhân
-                vật và ý nghĩa của các sự kiện năm 1945 trước khi mở khóa màn
-                kết thúc.
-              </p>
+          <div className="ending-poster-frame pixel-border">
+            <div className="ending-poster-scene">
+              <div className="ending-sun" />
+              <div className="ending-building building-left" />
+              <div className="ending-building building-right" />
+              <div className="ending-flag">{isCompleted ? "🇻🇳" : "🔒"}</div>
+              <div className="ending-crowd crowd-left">👥</div>
+              <div className="ending-crowd crowd-center">👥</div>
+              <div className="ending-crowd crowd-right">👥</div>
+              <div className="ending-ground" />
+            </div>
 
-              <div className="ending-banner locked pixel-border">
-                🔒 Cần đạt 100 điểm để mở khóa kết thúc
-              </div>
-            </>
-          )}
+            <div className="ending-poster-caption">
+              {isCompleted
+                ? "2/9/1945 — Nước Việt Nam Dân chủ Cộng hòa ra đời"
+                : "Cần đạt 100 điểm để mở khóa kết thúc"}
+            </div>
+          </div>
 
-          <section className="progress-grid">
-            <article className="progress-card stitch-card">
-              <span className="stitch-label">Tổng điểm</span>
-              <h2>{progress.totalPoints}</h2>
+          <section className="ending-stat-grid">
+            <article className="ending-stat-card pixel-border">
+              <span>Tổng điểm</span>
+              <strong>{progress.totalPoints}</strong>
             </article>
 
-            <article className="progress-card stitch-card">
-              <span className="stitch-label">Nhiệm vụ hoàn thành</span>
-              <h2>{progress.completedQuestIds.length}</h2>
+            <article className="ending-stat-card pixel-border">
+              <span>Nhiệm vụ</span>
+              <strong>{progress.completedQuestIds.length}</strong>
             </article>
 
-            <article className="progress-card stitch-card">
-              <span className="stitch-label">Sự kiện mở khóa</span>
-              <h2>{progress.unlockedEventIds.length}</h2>
+            <article className="ending-stat-card pixel-border">
+              <span>Sự kiện</span>
+              <strong>{progress.unlockedEventIds.length}</strong>
             </article>
           </section>
 
-          <div className="actions">
+          <div className="ending-progress-box">
+            <div className="ending-progress-top">
+              <span>Tiến trình mở khóa</span>
+              <strong>{progressPercent}%</strong>
+            </div>
+
+            <div className="ending-progress-bar pixel-border">
+              <div
+                className="ending-progress-fill"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="ending-final-message pixel-border">
+            {isCompleted ? (
+              <p>
+                Chúc mừng! Bạn đã đi qua các mốc chính của Cách mạng tháng Tám,
+                hoàn thành nhiệm vụ học tập và mở khóa thời khắc lịch sử ngày
+                2/9/1945.
+              </p>
+            ) : (
+              <p>
+                Hãy quay lại bảng nhiệm vụ, hoàn thành thêm thử thách học tập và
+                tích lũy đủ 100 điểm để mở khóa màn kết thúc.
+              </p>
+            )}
+          </div>
+
+          <div className="ending-action-row">
             {isCompleted ? (
               <Link className="stitch-btn" to="/">
-                Chơi lại từ đầu
+                Về trang chủ
               </Link>
             ) : (
               <Link className="stitch-btn" to="/quests">
@@ -129,7 +160,7 @@ function EndingPage() {
               Quay lại timeline
             </Link>
           </div>
-        </div>
+        </article>
       </section>
     </main>
   );
