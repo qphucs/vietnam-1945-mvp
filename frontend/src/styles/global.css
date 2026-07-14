@@ -1320,4 +1320,35 @@ button:disabled {
     gap: 16px;
     flex-wrap: wrap;
   }
+  .ending-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .ending-hero {
+    text-align: center;
+  }
+
+  .ending-text {
+    max-width: 760px;
+    margin: 18px auto;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .ending-banner {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 22px;
+    background: linear-gradient(135deg, #8f000d, #f2b705);
+    color: #fffdf5;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 6px 6px 0 var(--pixel-black);
+  }
+
+  .ending-banner.locked {
+    background: #6f6252;
+  }
 }
