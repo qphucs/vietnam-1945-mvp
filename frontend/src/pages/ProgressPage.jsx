@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProgress } from "../services/progressService";
+import "../styles/progress.css";
 
 function ProgressPage() {
   const [progress, setProgress] = useState(null);
@@ -47,83 +48,139 @@ function ProgressPage() {
 
   const completedCount = progress.completedQuestIds.length;
   const unlockedCount = progress.unlockedEventIds.length;
+  const progressPercent = Math.min(progress.totalPoints, 100);
 
   return (
     <main className="page progress-page paper-panel">
-      <section className="progress-wrapper">
-        <div className="section-header stitch-card">
-          <span className="stitch-label">Tiến trình học tập</span>
+      <section className="progress-dashboard-layout">
+        <section className="progress-main">
+          <div className="progress-hero stitch-card">
+            <span className="stitch-label">Player Progress</span>
 
-          <h1 className="stitch-title">Nhật ký hành trình 1945</h1>
+            <h1 className="progress-main-title">
+              Nhật ký hành trình
+              <br />
+              Vietnam 1945
+            </h1>
 
-          <p>
-            Dữ liệu tiến trình hiện được lấy từ backend Spring Boot thông qua
-            API
-            <strong> /api/progress</strong>.
-          </p>
-        </div>
-
-        <section className="progress-grid">
-          <article className="progress-card stitch-card">
-            <span className="stitch-label">Tổng điểm</span>
-            <h2>{progress.totalPoints}</h2>
-            <p>Điểm học tập đã đạt được từ nhiệm vụ.</p>
-          </article>
-
-          <article className="progress-card stitch-card">
-            <span className="stitch-label">Nhiệm vụ hoàn thành</span>
-            <h2>{completedCount}</h2>
-            <p>Số nhiệm vụ bạn đã hoàn thành.</p>
-          </article>
-
-          <article className="progress-card stitch-card">
-            <span className="stitch-label">Sự kiện mở khóa</span>
-            <h2>{unlockedCount}</h2>
-            <p>Các mốc lịch sử đã được mở trong hành trình.</p>
-          </article>
-        </section>
-
-        <section className="stitch-card">
-          <span className="stitch-label">Giai đoạn hiện tại</span>
-          <h2>{progress.currentStage}</h2>
-
-          <div className="progress-bar pixel-border">
-            <div
-              className="progress-fill"
-              style={{
-                width: `${Math.min(progress.totalPoints, 100)}%`,
-              }}
-            />
+            <p>
+              Theo dõi điểm học tập, nhiệm vụ đã hoàn thành và các mốc lịch sử
+              đã được mở khóa trong hành trình Cách mạng tháng Tám.
+            </p>
           </div>
 
-          <p>{Math.min(progress.totalPoints, 100)}% tiến trình demo</p>
+          <section className="progress-stat-grid">
+            <article className="progress-stat-card stitch-card">
+              <span className="stitch-label">Tổng điểm</span>
+              <h2>{progress.totalPoints}</h2>
+              <p>Điểm nhận được từ các nhiệm vụ học tập.</p>
+            </article>
+
+            <article className="progress-stat-card stitch-card">
+              <span className="stitch-label">Nhiệm vụ</span>
+              <h2>{completedCount}</h2>
+              <p>Số nhiệm vụ đã hoàn thành trong hành trình.</p>
+            </article>
+
+            <article className="progress-stat-card stitch-card">
+              <span className="stitch-label">Sự kiện</span>
+              <h2>{unlockedCount}</h2>
+              <p>Các mốc lịch sử hiện đã được mở khóa.</p>
+            </article>
+          </section>
+
+          <section className="progress-stage-card stitch-card">
+            <div className="progress-stage-top">
+              <div>
+                <span className="stitch-label">Giai đoạn hiện tại</span>
+                <h2>{progress.currentStage}</h2>
+              </div>
+
+              <div className="progress-percent-badge pixel-border">
+                {progressPercent}%
+              </div>
+            </div>
+
+            <div className="progress-big-bar pixel-border">
+              <div
+                className="progress-big-fill"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+
+            <p>
+              Cần đạt 100 điểm để mở khóa đầy đủ màn kết thúc hành trình
+              2/9/1945.
+            </p>
+          </section>
+
+          <section className="progress-journal-card stitch-card">
+            <span className="stitch-label">Dữ liệu hành trình</span>
+
+            <div className="progress-journal-list">
+              <div className="progress-journal-item">
+                <strong>Nhiệm vụ đã hoàn thành</strong>
+                <p>
+                  {progress.completedQuestIds.length > 0
+                    ? progress.completedQuestIds.join(", ")
+                    : "Chưa có nhiệm vụ nào được hoàn thành"}
+                </p>
+              </div>
+
+              <div className="progress-journal-item">
+                <strong>Sự kiện đã mở khóa</strong>
+                <p>{progress.unlockedEventIds.join(", ")}</p>
+              </div>
+
+              <div className="progress-journal-item">
+                <strong>Ghi chú MVP</strong>
+                <p>
+                  Tiến trình hiện đang lưu trong RAM backend. Khi restart
+                  backend, điểm sẽ reset. Giai đoạn sau sẽ lưu bằng SQL Server.
+                </p>
+              </div>
+            </div>
+          </section>
         </section>
 
-        <section className="stitch-card">
-          <span className="stitch-label">Dữ liệu backend</span>
+        <aside className="progress-side">
+          <section className="progress-rank-card stitch-card">
+            <span className="stitch-label">Rank Demo</span>
 
-          <p>
-            <strong>Nhiệm vụ đã hoàn thành:</strong>{" "}
-            {progress.completedQuestIds.length > 0
-              ? progress.completedQuestIds.join(", ")
-              : "Chưa có"}
-          </p>
+            <div className="progress-rank-emblem pixel-border">
+              {progress.totalPoints >= 100 ? "🏆" : "🎖️"}
+            </div>
 
-          <p>
-            <strong>Sự kiện đã mở khóa:</strong>{" "}
-            {progress.unlockedEventIds.join(", ")}
-          </p>
-        </section>
+            <h2>
+              {progress.totalPoints >= 100
+                ? "Người hoàn thành hành trình"
+                : "Người học lịch sử"}
+            </h2>
 
-        <div className="actions">
-          <Link className="stitch-btn" to="/quests">
-            Làm nhiệm vụ
-          </Link>
+            <p>
+              Hoàn thành thêm nhiệm vụ để tăng điểm và mở khóa kết thúc hành
+              trình.
+            </p>
+          </section>
 
-          <Link className="stitch-btn secondary" to="/timeline">
-            Quay lại timeline
-          </Link>
-        </div>
+          <section className="progress-action-card stitch-card">
+            <span className="stitch-label">Điều hướng</span>
+
+            <div className="progress-action-list">
+              <Link className="stitch-btn" to="/quests">
+                Làm nhiệm vụ
+              </Link>
+
+              <Link className="stitch-btn secondary" to="/timeline">
+                Quay lại timeline
+              </Link>
+
+              <Link className="stitch-btn secondary" to="/ending">
+                Xem màn kết thúc
+              </Link>
+            </div>
+          </section>
+        </aside>
       </section>
     </main>
   );
