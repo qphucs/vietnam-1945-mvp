@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getEventById } from "../services/eventService";
+import "../styles/map.css";
 
 function MapPage() {
   const { eventId } = useParams();
