@@ -1351,4 +1351,335 @@ button:disabled {
   .ending-banner.locked {
     background: #6f6252;
   }
+  /* =========================
+   GAME MAP UPGRADE
+========================= */
+
+  .map-layout {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .map-info-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-info-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(242, 183, 5, 0.2),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at bottom right,
+        rgba(143, 0, 13, 0.18),
+        transparent 35%
+      );
+    pointer-events: none;
+  }
+
+  .map-info-panel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .map-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+    font-weight: 700;
+  }
+
+  .map-objective {
+    margin: 20px 0;
+    padding: 16px;
+    background: #fff4cf;
+    box-shadow: 4px 4px 0 var(--pixel-black, #1a1a1a);
+  }
+
+  .map-objective p {
+    margin-bottom: 0;
+  }
+
+  .map-actions {
+    align-items: stretch;
+  }
+
+  .game-map-frame {
+    min-height: 560px;
+    background: #1c1a14;
+    box-shadow: 8px 8px 0 var(--pixel-black, #1a1a1a);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+  }
+
+  .map-topbar,
+  .map-bottombar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #2a2117;
+    color: #f8e7b0;
+    font-family: "Courier Prime", monospace;
+    font-weight: 700;
+    border-bottom: 3px solid var(--pixel-black, #1a1a1a);
+  }
+
+  .map-bottombar {
+    border-top: 3px solid var(--pixel-black, #1a1a1a);
+    border-bottom: none;
+    font-size: 14px;
+  }
+
+  .pixel-map {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+      linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+      radial-gradient(
+        circle at 30% 20%,
+        rgba(255, 255, 255, 0.18),
+        transparent 18%
+      ),
+      linear-gradient(135deg, #d7b56d 0%, #c9954b 40%, #74613b 100%);
+    background-size:
+      32px 32px,
+      32px 32px,
+      auto,
+      auto;
+  }
+
+  .pixel-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 15% 85%,
+        rgba(33, 77, 47, 0.45),
+        transparent 22%
+      ),
+      radial-gradient(
+        circle at 85% 18%,
+        rgba(33, 77, 47, 0.35),
+        transparent 20%
+      ),
+      linear-gradient(
+        45deg,
+        transparent 46%,
+        rgba(90, 63, 36, 0.2) 47%,
+        rgba(90, 63, 36, 0.2) 53%,
+        transparent 54%
+      );
+    pointer-events: none;
+  }
+
+  .map-tile {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border: 3px solid #2b2017;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+    font-family: "Courier Prime", monospace;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .tile-road {
+    background: #8b6b3f;
+    border-color: #5d4328;
+    box-shadow: none;
+    opacity: 0.95;
+  }
+
+  .road-1 {
+    left: -20px;
+    top: 250px;
+    width: 110%;
+    height: 64px;
+    transform: rotate(-7deg);
+  }
+
+  .road-2 {
+    left: 280px;
+    top: -40px;
+    width: 72px;
+    height: 115%;
+    transform: rotate(12deg);
+  }
+
+  .road-3 {
+    left: 90px;
+    top: 360px;
+    width: 78%;
+    height: 52px;
+    transform: rotate(9deg);
+  }
+
+  .tile-building {
+    background: #7e3f22;
+    color: #ffe8b4;
+    padding: 12px;
+  }
+
+  .building-1 {
+    left: 8%;
+    top: 15%;
+    width: 150px;
+    height: 95px;
+  }
+
+  .building-2 {
+    right: 9%;
+    top: 18%;
+    width: 170px;
+    height: 110px;
+    background: #94512b;
+  }
+
+  .building-3 {
+    right: 17%;
+    bottom: 18%;
+    width: 135px;
+    height: 90px;
+    background: #6f3f24;
+  }
+
+  .tile-flag {
+    left: 50%;
+    top: 43%;
+    width: 90px;
+    height: 90px;
+    transform: translate(-50%, -50%);
+    background: #8f000d;
+    font-size: 42px;
+    border-color: #f2b705;
+    animation: flagPulse 1.8s infinite ease-in-out;
+  }
+
+  .tile-crowd {
+    width: 58px;
+    height: 58px;
+    background: #f3d78b;
+    font-size: 26px;
+  }
+
+  .crowd-1 {
+    left: 40%;
+    top: 53%;
+  }
+
+  .crowd-2 {
+    left: 54%;
+    top: 57%;
+  }
+
+  .crowd-3 {
+    left: 62%;
+    top: 45%;
+  }
+
+  .tile-npc {
+    left: 23%;
+    top: 55%;
+    width: 70px;
+    height: 70px;
+    background: #344d2f;
+    color: #fff;
+    font-size: 34px;
+    border-color: #f2b705;
+  }
+
+  .tile-player {
+    left: 17%;
+    bottom: 17%;
+    width: 68px;
+    height: 68px;
+    background: #203a5f;
+    color: #fff;
+    font-size: 32px;
+    border-color: #fff4cf;
+  }
+
+  .map-location-label {
+    position: absolute;
+    padding: 6px 10px;
+    background: #fff7dc;
+    border: 2px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #1a1a1a;
+    font-family: "Courier Prime", monospace;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .label-event {
+    left: 48%;
+    top: 33%;
+  }
+
+  .label-npc {
+    left: 18%;
+    top: 49%;
+  }
+
+  .label-player {
+    left: 12%;
+    bottom: 10%;
+  }
+
+  @keyframes flagPulse {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .map-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .game-map-frame {
+      min-height: 480px;
+    }
+
+    .pixel-map {
+      min-height: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .map-topbar,
+    .map-bottombar {
+      flex-direction: column;
+    }
+
+    .building-1,
+    .building-2,
+    .building-3 {
+      transform: scale(0.85);
+    }
+  }
 }
