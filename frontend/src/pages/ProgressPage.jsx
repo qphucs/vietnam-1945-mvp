@@ -1,113 +1,129 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { historicalEvents, quests, userProgress } from "../data/mockData";
+import { getProgress } from "../services/progressService";
 
 function ProgressPage() {
-  const completedEvents = historicalEvents.filter((event) =>
-    userProgress.completedEvents.includes(event.id),
-  );
+  const [progress, setProgress] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const completedQuests = quests.filter((quest) =>
-    userProgress.completedQuests.includes(quest.id),
-  );
+  useEffect(() => {
+    async function fetchProgress() {
+      try {
+        const data = await getProgress();
+        setProgress(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
 
-  const progressPercent = Math.round(
-    (completedEvents.length / historicalEvents.length) * 100,
-  );
+    fetchProgress();
+  }, []);
+
+  if (loading) {
+    return (
+      <main className="page progress-page paper-panel">
+        <section className="stitch-card">
+          <h1 className="stitch-title">Đang tải tiến trình...</h1>
+        </section>
+      </main>
+    );
+  }
+
+  if (error || !progress) {
+    return (
+      <main className="page progress-page paper-panel">
+        <section className="stitch-card">
+          <span className="stitch-label">Lỗi dữ liệu</span>
+          <h1 className="stitch-title">Không tải được tiến trình</h1>
+          <p>{error}</p>
+          <p>Hãy kiểm tra backend có đang chạy ở port 8080 không.</p>
+        </section>
+      </main>
+    );
+  }
+
+  const completedCount = progress.completedQuestIds.length;
+  const unlockedCount = progress.unlockedEventIds.length;
 
   return (
     <main className="page progress-page paper-panel">
-      <section className="progress-layout">
-        <div className="progress-main stitch-card">
-          <span className="stitch-label">Nhật ký hành trình</span>
+      <section className="progress-wrapper">
+        <div className="section-header stitch-card">
+          <span className="stitch-label">Tiến trình học tập</span>
 
-          <h1 className="stitch-title">Tiến trình học tập</h1>
+          <h1 className="stitch-title">Nhật ký hành trình 1945</h1>
 
           <p>
-            Theo dõi các sự kiện đã khám phá, nhiệm vụ đã hoàn thành và điểm số
-            hiện tại của bạn trong hành trình lịch sử Việt Nam 1945.
+            Dữ liệu tiến trình hiện được lấy từ backend Spring Boot thông qua
+            API
+            <strong> /api/progress</strong>.
           </p>
+        </div>
+
+        <section className="progress-grid">
+          <article className="progress-card stitch-card">
+            <span className="stitch-label">Tổng điểm</span>
+            <h2>{progress.totalPoints}</h2>
+            <p>Điểm học tập đã đạt được từ nhiệm vụ.</p>
+          </article>
+
+          <article className="progress-card stitch-card">
+            <span className="stitch-label">Nhiệm vụ hoàn thành</span>
+            <h2>{completedCount}</h2>
+            <p>Số nhiệm vụ bạn đã hoàn thành.</p>
+          </article>
+
+          <article className="progress-card stitch-card">
+            <span className="stitch-label">Sự kiện mở khóa</span>
+            <h2>{unlockedCount}</h2>
+            <p>Các mốc lịch sử đã được mở trong hành trình.</p>
+          </article>
+        </section>
+
+        <section className="stitch-card">
+          <span className="stitch-label">Giai đoạn hiện tại</span>
+          <h2>{progress.currentStage}</h2>
 
           <div className="progress-bar pixel-border">
             <div
               className="progress-fill"
-              style={{ width: `${progressPercent}%` }}
+              style={{
+                width: `${Math.min(progress.totalPoints, 100)}%`,
+              }}
             />
           </div>
 
+          <p>{Math.min(progress.totalPoints, 100)}% tiến trình demo</p>
+        </section>
+
+        <section className="stitch-card">
+          <span className="stitch-label">Dữ liệu backend</span>
+
           <p>
-            <strong>Hoàn thành:</strong> {progressPercent}%
+            <strong>Nhiệm vụ đã hoàn thành:</strong>{" "}
+            {progress.completedQuestIds.length > 0
+              ? progress.completedQuestIds.join(", ")
+              : "Chưa có"}
           </p>
 
-          <div className="progress-stats">
-            <div>
-              <strong>{completedEvents.length}</strong>
-              <span>Sự kiện đã học</span>
-            </div>
+          <p>
+            <strong>Sự kiện đã mở khóa:</strong>{" "}
+            {progress.unlockedEventIds.join(", ")}
+          </p>
+        </section>
 
-            <div>
-              <strong>{completedQuests.length}</strong>
-              <span>Nhiệm vụ hoàn thành</span>
-            </div>
+        <div className="actions">
+          <Link className="stitch-btn" to="/quests">
+            Làm nhiệm vụ
+          </Link>
 
-            <div>
-              <strong>{userProgress.totalScore}</strong>
-              <span>Điểm hiện tại</span>
-            </div>
-          </div>
-
-          <h2>Nhật ký sự kiện</h2>
-
-          <div className="journal-list">
-            {completedEvents.length > 0 ? (
-              completedEvents.map((event) => (
-                <article key={event.id} className="journal-card pixel-border">
-                  <div className="journal-date">{event.date}</div>
-
-                  <div>
-                    <h3>{event.title}</h3>
-                    <p>{event.shortDescription}</p>
-                    <span>📍 {event.location}</span>
-                  </div>
-                </article>
-              ))
-            ) : (
-              <p>Bạn chưa hoàn thành sự kiện nào.</p>
-            )}
-          </div>
-
-          <div className="actions">
-            <Link className="stitch-btn" to="/timeline">
-              Tiếp tục hành trình
-            </Link>
-
-            <Link className="stitch-btn secondary" to="/ending">
-              Xem kết thúc demo
-            </Link>
-          </div>
+          <Link className="stitch-btn secondary" to="/timeline">
+            Quay lại timeline
+          </Link>
         </div>
-
-        <aside className="progress-side stitch-card">
-          <span className="stitch-label">Nhiệm vụ đã hoàn thành</span>
-
-          {completedQuests.length > 0 ? (
-            completedQuests.map((quest) => (
-              <div key={quest.id} className="completed-quest">
-                <strong>✅ {quest.title}</strong>
-                <p>+{quest.rewardPoint} điểm</p>
-              </div>
-            ))
-          ) : (
-            <p>Chưa có nhiệm vụ nào hoàn thành.</p>
-          )}
-
-          <div className="event-warning pixel-border">
-            <strong>Ghi chú MVP:</strong>
-            <p>
-              Hiện tại dữ liệu tiến trình là mock data. Khi làm backend, phần
-              này sẽ lưu theo tài khoản người dùng thật.
-            </p>
-          </div>
-        </aside>
       </section>
     </main>
   );

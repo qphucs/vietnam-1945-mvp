@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getQuests, getQuestsByEventId } from "../services/questService";
+import { completeQuest, getProgress } from "../services/progressService";
 
 function QuestBoardPage() {
   const { eventId } = useParams();
 
   const [quests, setQuests] = useState([]);
+  const [progress, setProgress] = useState(null);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
-    async function fetchQuests() {
+    async function fetchData() {
       try {
-        const data = eventId
-          ? await getQuestsByEventId(eventId)
-          : await getQuests();
+        const [questData, progressData] = await Promise.all([
+          eventId ? getQuestsByEventId(eventId) : getQuests(),
+          getProgress(),
+        ]);
 
-        setQuests(data);
+        setQuests(questData);
+        setProgress(progressData);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -24,8 +30,27 @@ function QuestBoardPage() {
       }
     }
 
-    fetchQuests();
+    fetchData();
   }, [eventId]);
+
+  async function handleCompleteQuest(quest) {
+    try {
+      const updatedProgress = await completeQuest({
+        questId: quest.id,
+        eventId: quest.eventId,
+        rewardPoint: quest.rewardPoint,
+      });
+
+      setProgress(updatedProgress);
+      setSuccessMessage(`Đã hoàn thành nhiệm vụ: ${quest.title}`);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  function isQuestCompleted(questId) {
+    return progress?.completedQuestIds?.includes(questId);
+  }
 
   return (
     <main className="page quest-board-page paper-panel">
@@ -40,10 +65,26 @@ function QuestBoardPage() {
           </h1>
 
           <p>
-            Danh sách nhiệm vụ hiện được lấy từ backend Spring Boot thông qua
-            API Quest.
+            Bấm hoàn thành nhiệm vụ để backend cập nhật điểm và tiến trình học
+            tập.
           </p>
         </div>
+
+        {progress && (
+          <div className="stitch-card">
+            <span className="stitch-label">Tiến trình hiện tại</span>
+            <h3>{progress.currentStage}</h3>
+            <p>
+              Tổng điểm: <strong>{progress.totalPoints}</strong>
+            </p>
+          </div>
+        )}
+
+        {successMessage && (
+          <div className="stitch-card">
+            <p>✅ {successMessage}</p>
+          </div>
+        )}
 
         {loading && (
           <div className="stitch-card">
@@ -62,19 +103,37 @@ function QuestBoardPage() {
         {!loading && !error && (
           <div className="quest-list">
             {quests.length > 0 ? (
-              quests.map((quest) => (
-                <article key={quest.id} className="quest-card stitch-card">
-                  <div>
-                    <span className="stitch-label">{quest.status}</span>
-                    <h3>📜 {quest.title}</h3>
-                    <p>{quest.description}</p>
-                  </div>
+              quests.map((quest) => {
+                const completed = isQuestCompleted(quest.id);
 
-                  <div className="quest-reward pixel-border">
-                    +{quest.rewardPoint} điểm
-                  </div>
-                </article>
-              ))
+                return (
+                  <article key={quest.id} className="quest-card stitch-card">
+                    <div>
+                      <span className="stitch-label">
+                        {completed ? "completed" : quest.status}
+                      </span>
+
+                      <h3>📜 {quest.title}</h3>
+                      <p>{quest.description}</p>
+                    </div>
+
+                    <div className="quest-actions">
+                      <div className="quest-reward pixel-border">
+                        +{quest.rewardPoint} điểm
+                      </div>
+
+                      <button
+                        className="stitch-btn"
+                        type="button"
+                        disabled={completed}
+                        onClick={() => handleCompleteQuest(quest)}
+                      >
+                        {completed ? "Đã hoàn thành" : "Hoàn thành"}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })
             ) : (
               <div className="stitch-card">
                 <p>Chưa có nhiệm vụ cho sự kiện này.</p>
@@ -89,6 +148,10 @@ function QuestBoardPage() {
               Quay lại sự kiện
             </Link>
           )}
+
+          <Link className="stitch-btn secondary" to="/progress">
+            Xem tiến trình
+          </Link>
 
           <Link className="stitch-btn secondary" to="/timeline">
             Quay lại timeline
