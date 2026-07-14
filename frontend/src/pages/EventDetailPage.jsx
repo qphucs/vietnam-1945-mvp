@@ -1,20 +1,52 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { historicalEvents, npcs, quests } from "../data/mockData";
+import { npcs, quests } from "../data/mockData";
+import { getEventById } from "../services/eventService";
 
 function EventDetailPage() {
   const { id } = useParams();
   const eventId = Number(id);
 
-  const event = historicalEvents.find((item) => item.id === eventId);
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const relatedNpcs = npcs.filter((npc) => npc.eventId === eventId);
   const relatedQuests = quests.filter((quest) => quest.eventId === eventId);
 
-  if (!event) {
+  useEffect(() => {
+    async function fetchEvent() {
+      try {
+        const data = await getEventById(eventId);
+        setEvent(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchEvent();
+  }, [eventId]);
+
+  if (loading) {
+    return (
+      <main className="page paper-panel">
+        <section className="stitch-card">
+          <span className="stitch-label">Đang tải</span>
+          <h1 className="stitch-title">Đang tải chi tiết sự kiện...</h1>
+        </section>
+      </main>
+    );
+  }
+
+  if (error || !event) {
     return (
       <main className="page paper-panel">
         <section className="stitch-card">
           <span className="stitch-label">Lỗi dữ liệu</span>
           <h1 className="stitch-title">Không tìm thấy sự kiện</h1>
+          <p>{error}</p>
 
           <div className="actions">
             <Link className="stitch-btn" to="/timeline">

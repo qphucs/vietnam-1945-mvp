@@ -1,7 +1,27 @@
-import { historicalEvents } from "../data/mockData";
+import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
+import { getEvents } from "../services/eventService";
 
 function TimelinePage() {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchEvents() {
+      try {
+        const data = await getEvents();
+        setEvents(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchEvents();
+  }, []);
+
   return (
     <main className="page timeline-page paper-panel">
       <section className="timeline-wrapper">
@@ -11,16 +31,32 @@ function TimelinePage() {
           <h1 className="stitch-title">Timeline Cách mạng tháng Tám 1945</h1>
 
           <p>
-            Chọn từng mốc lịch sử để khám phá bối cảnh, nhân vật, nhiệm vụ và
-            tiến trình giành độc lập của dân tộc Việt Nam.
+            Dữ liệu timeline hiện được lấy từ backend Spring Boot thông qua API
+            <strong> /api/events</strong>.
           </p>
         </div>
 
-        <div className="timeline-list">
-          {historicalEvents.map((event, index) => (
-            <EventCard key={event.id} event={event} index={index} />
-          ))}
-        </div>
+        {loading && (
+          <div className="stitch-card">
+            <p>Đang tải dữ liệu sự kiện...</p>
+          </div>
+        )}
+
+        {error && (
+          <div className="stitch-card">
+            <h3>Lỗi tải dữ liệu</h3>
+            <p>{error}</p>
+            <p>Hãy kiểm tra backend có đang chạy ở port 8080 không.</p>
+          </div>
+        )}
+
+        {!loading && !error && (
+          <div className="timeline-list">
+            {events.map((event, index) => (
+              <EventCard key={event.id} event={event} index={index} />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
