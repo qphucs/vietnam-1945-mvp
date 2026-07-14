@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { getEventById } from "../services/eventService";
 import { getNpcsByEventId } from "../services/npcService";
 import { getQuestsByEventId } from "../services/questService";
+import "../styles/event-detail.css";
 
 function EventDetailPage() {
   const { id } = useParams();
@@ -39,10 +40,9 @@ function EventDetailPage() {
 
   if (loading) {
     return (
-      <main className="page paper-panel">
+      <main className="page event-detail-page paper-panel">
         <section className="stitch-card">
-          <span className="stitch-label">Đang tải</span>
-          <h1 className="stitch-title">Đang tải chi tiết sự kiện...</h1>
+          <h1 className="stitch-title">Đang tải hồ sơ sự kiện...</h1>
         </section>
       </main>
     );
@@ -50,7 +50,7 @@ function EventDetailPage() {
 
   if (error || !event) {
     return (
-      <main className="page paper-panel">
+      <main className="page event-detail-page paper-panel">
         <section className="stitch-card">
           <span className="stitch-label">Lỗi dữ liệu</span>
           <h1 className="stitch-title">Không tìm thấy sự kiện</h1>
@@ -66,57 +66,75 @@ function EventDetailPage() {
     );
   }
 
+  const mainNpc = relatedNpcs[0];
+
   return (
     <main className="page event-detail-page paper-panel">
-      <section className="event-detail-grid">
-        <div className="event-document stitch-card">
-          <span className="stitch-label">Hồ sơ sự kiện</span>
-
-          <h1 className="stitch-title">{event.title}</h1>
-
-          <div className="event-info-row">
-            <span>📅 {event.date}</span>
-            <span>📍 {event.location}</span>
+      <section className="event-briefing-layout">
+        <article className="event-briefing-main stitch-card">
+          <div className="event-briefing-top">
+            <span className="stitch-label">Mission Briefing</span>
+            <span className="event-id-badge pixel-border">
+              EVENT #{event.id}
+            </span>
           </div>
 
-          <div className="document-text event-description">
+          <h1 className="event-briefing-title">{event.title}</h1>
+
+          <div className="event-briefing-meta">
+            <span>📅 {event.date}</span>
+            <span>📍 {event.location}</span>
+            <span>⭐ Historical Quest</span>
+          </div>
+
+          <div className="event-briefing-document">
+            <h3>Hồ sơ lịch sử</h3>
             <p>{event.fullDescription}</p>
           </div>
 
-          <div className="event-warning pixel-border">
-            <strong>Nhiệm vụ học tập:</strong>
+          <div className="event-briefing-objective pixel-border">
+            <strong>Mục tiêu khám phá</strong>
             <p>
-              Đọc bối cảnh, gặp NPC liên quan và hoàn thành nhiệm vụ để mở khóa
-              tiến trình tiếp theo.
+              Đọc hồ sơ sự kiện, vào bản đồ 2D, gặp NPC lịch sử và hoàn thành
+              nhiệm vụ để tăng tiến trình hành trình 1945.
             </p>
           </div>
 
-          <div className="actions">
+          <div className="event-briefing-actions">
             <Link className="stitch-btn" to={`/map/${event.id}`}>
-              Bắt đầu khám phá
+              Vào bản đồ 2D
             </Link>
 
-            <Link className="stitch-btn secondary" to="/timeline">
-              Quay lại timeline
+            {mainNpc && (
+              <Link className="stitch-btn secondary" to={`/chat/${mainNpc.id}`}>
+                Gặp NPC
+              </Link>
+            )}
+
+            <Link className="stitch-btn secondary" to={`/quests/${event.id}`}>
+              Mở nhiệm vụ
             </Link>
           </div>
-        </div>
+        </article>
 
-        <aside className="event-side">
-          <div className="stitch-card">
-            <span className="stitch-label">NPC từ backend</span>
+        <aside className="event-briefing-side">
+          <section className="event-side-card stitch-card">
+            <span className="stitch-label">NPC liên quan</span>
 
-            <div className="side-list">
+            <div className="event-side-list">
               {relatedNpcs.length > 0 ? (
                 relatedNpcs.map((npc) => (
                   <Link
                     key={npc.id}
-                    className="npc-mini-card"
+                    className="event-npc-card"
                     to={`/chat/${npc.id}`}
                   >
-                    <span className="npc-avatar">{npc.avatar}</span>
+                    <div className="event-npc-avatar pixel-border">
+                      {npc.avatar}
+                    </div>
+
                     <div>
-                      <strong>{npc.name}</strong>
+                      <h3>{npc.name}</h3>
                       <p>{npc.role}</p>
                     </div>
                   </Link>
@@ -125,18 +143,23 @@ function EventDetailPage() {
                 <p>Chưa có NPC cho sự kiện này.</p>
               )}
             </div>
-          </div>
+          </section>
 
-          <div className="stitch-card">
-            <span className="stitch-label">Nhiệm vụ từ backend</span>
+          <section className="event-side-card stitch-card">
+            <span className="stitch-label">Nhiệm vụ</span>
 
-            <div className="side-list">
+            <div className="event-side-list">
               {relatedQuests.length > 0 ? (
                 relatedQuests.map((quest) => (
-                  <div key={quest.id} className="quest-mini-card">
-                    <strong>📜 {quest.title}</strong>
-                    <p>{quest.description}</p>
-                    <span>+{quest.rewardPoint} điểm</span>
+                  <div key={quest.id} className="event-quest-card">
+                    <div>
+                      <h3>📜 {quest.title}</h3>
+                      <p>{quest.description}</p>
+                    </div>
+
+                    <span className="quest-point-badge pixel-border">
+                      +{quest.rewardPoint}
+                    </span>
                   </div>
                 ))
               ) : (
@@ -144,12 +167,22 @@ function EventDetailPage() {
               )}
             </div>
 
-            <div className="actions">
-              <Link className="stitch-btn secondary" to={`/quests/${event.id}`}>
-                Xem bảng nhiệm vụ
-              </Link>
-            </div>
-          </div>
+            <Link
+              className="stitch-btn secondary full-width"
+              to={`/quests/${event.id}`}
+            >
+              Xem bảng nhiệm vụ
+            </Link>
+          </section>
+
+          <section className="event-side-card event-status-panel stitch-card">
+            <span className="stitch-label">Trạng thái</span>
+            <h3>Sẵn sàng khám phá</h3>
+            <p>
+              Sự kiện đã được mở trong timeline. Hãy hoàn thành nhiệm vụ để cập
+              nhật tiến trình.
+            </p>
+          </section>
         </aside>
       </section>
     </main>
