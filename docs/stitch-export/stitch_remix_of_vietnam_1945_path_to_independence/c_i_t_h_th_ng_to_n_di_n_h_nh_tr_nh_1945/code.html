@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cài đặt - VIỆT MINH: 1945</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'beVietnamPro';
+            src: local('Be Vietnam Pro');
+        }
+        
+        body {
+            font-family: 'beVietnamPro', sans-serif;
+            background-image: radial-gradient(#dcd9d9 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .pixel-border {
+            box-shadow: 
+                0 0 0 2px #1b1c1c,
+                4px 4px 0 0 #1b1c1c;
+        }
+
+        .pixel-border-sm {
+            box-shadow: 2px 2px 0 0 #1b1c1c;
+            border: 2px solid #1b1c1c;
+        }
+
+        .pixel-button-active:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 0 #1b1c1c;
+        }
+
+        .vintage-paper {
+            background-color: #fbf9f8;
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom Scrollbar for the manual feel */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0eded;
+            border-left: 2px solid #1b1c1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8f000d;
+            border: 2px solid #1b1c1c;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: #1b1c1c;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 12px;
+            background: #fcd400;
+            border: 2px solid #1b1c1c;
+            margin-top: -6px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#303030",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#6e5c00",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-fixed": "#221b00",
+                        "secondary": "#705d00",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#544600",
+                        "tertiary-fixed-dim": "#e1c299",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#6f5837",
+                        "background": "#fbf9f8",
+                        "on-primary-fixed": "#410003",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#eae8e7",
+                        "secondary-container": "#fcd400",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "primary-container": "#b22222",
+                        "on-tertiary-fixed-variant": "#584324",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#feddb3",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#f0d0a6",
+                        "on-primary-fixed-variant": "#92030f",
+                        "outline-variant": "#e2beba",
+                        "secondary-fixed-dim": "#e9c400",
+                        "surface-tint": "#b52424",
+                        "surface-container": "#f0eded",
+                        "tertiary": "#564122",
+                        "on-primary-container": "#ffc8c2",
+                        "on-surface-variant": "#5a403e",
+                        "on-tertiary-fixed": "#281801",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e4e2e1",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface": "#fbf9f8",
+                        "surface-bright": "#fbf9f8",
+                        "primary": "#8f000d",
+                        "inverse-primary": "#ffb4ac",
+                        "outline": "#8e706d",
+                        "secondary-fixed": "#ffe16d",
+                        "surface-variant": "#e4e2e1"
+                    },
+                    "spacing": {
+                        "pixel-unit": "4px",
+                        "margin-lg": "48px",
+                        "margin-md": "24px",
+                        "margin-sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["beVietnamPro"],
+                        "body-sm": ["beVietnamPro"],
+                        "document-text": ["Courier Prime"],
+                        "headline-md": ["beVietnamPro"],
+                        "headline-lg": ["beVietnamPro"],
+                        "body-lg": ["beVietnamPro"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container dark:bg-surface-container-high border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)] z-50 sticky top-0 flex justify-between items-center w-full px-margin-lg py-gutter max-w-full">
+<div class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed uppercase tracking-tighter">VIỆT MINH: 1945</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">CHIẾN DỊCH</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">BẢN ĐỒ</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">NHÂN VẬT</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100 px-2 py-1" href="#">LỊCH SỬ</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary font-bold border-b-2 border-primary active:translate-x-[2px] active:translate-y-[2px]">settings</button>
+<button class="material-symbols-outlined text-on-surface-variant font-medium hover:bg-primary hover:text-on-primary transition-colors duration-100">help</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-surface dark:bg-surface-dim border-r-4 border-on-surface shadow-[4px_0px_0px_0px_rgba(27,28,28,1)] p-gutter gap-4 z-40">
+<div class="flex flex-col items-center gap-2 mb-6">
+<div class="w-24 h-24 bg-surface-variant pixel-border flex items-center justify-center overflow-hidden">
+<img alt="A detailed pixel art portrait of a young Vietnamese revolutionary soldier" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyUKfdz_84dymvGfVdewO-M9lm7gcTiN2qDyelgXSc90QIZOd6wUJdYusvnSSVysowLPVCZMpf7FQraRFucoQOMO58xt8oPsWGH56tiQdX8VOMqTFgH0MwVcqXCuJA5GxcUfghYFK4trfFYK5xAf8AmYMs2yxY8r2054Trx8HeTsVZsUDTNA-gb2xn0-sKJp9eQXWkJtd9t82um5j_3R0Sim2MIn3BhftXgqsBPBOrNt6b-hOiZ1jvWV1icjejrRpxbmjL6Qlxq2v-"/>
+</div>
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-primary">CHIẾN SĨ CAO BẰNG</h2>
+<p class="font-body-sm text-body-sm opacity-70">Cấp độ: Đội viên</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps">Nhiệm Vụ</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">backpack</span>
+<span class="font-label-caps text-label-caps">Hành Trang</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps">Đồng Đội</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps">Nhật Ký</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container border-2 border-on-surface p-2 font-label-caps text-label-caps pixel-button-active">
+                    BẢN ĐỒ CHIẾN KHU
+                </button>
+<button class="flex items-center gap-3 p-3 mt-2 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Đăng Xuất</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto vintage-paper p-margin-md md:p-margin-lg">
+<div class="max-w-4xl mx-auto">
+<div class="mb-margin-lg border-b-4 border-on-surface pb-4">
+<h1 class="font-headline-lg text-headline-lg text-primary flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl">settings</span>
+                        CÀI ĐẶT HỆ THỐNG
+                    </h1>
+<p class="font-document-text text-document-text italic opacity-80 mt-2">Tài liệu bảo mật - Quân khu Việt Bắc - 1945</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-20">
+<!-- Section 1: Thông tin tài khoản -->
+<section class="md:col-span-12 bg-white/50 border-4 border-on-surface p-gutter pixel-border relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-on-primary px-4 py-1 font-label-caps text-[10px]">THÔNG TIN CÁ NHÂN</div>
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="w-32 h-32 bg-surface-container pixel-border relative">
+<img alt="Pixel art icon of a Vietnamese revolutionary soldier profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEmV8trT65zQrxhG1JISIBtlCYnav9-WNiNHloxabZTrWxI8mnYelGwvfIseIY0F8LFO0J9gIKjsfQZGYgWlkUBqWafa32U6WPZp3upqwC1m4Iy3Pzp8_HCxj1rsB75p9AxoyFHZDgiX5cWBrKEou-VNtz4_vi5r3X65akkcCYgZUlX0oG--_5KwlvZLBmwaD_cXQem_PkWPTTiaKn2klY6aRTd6I-UtrwAXesvo011WoC-eFh8AUa3oBSZ54lqxAgjCD2LT7s-gEM"/>
+<div class="absolute -bottom-2 -right-2 bg-secondary-container p-1 border-2 border-on-surface">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+<div>
+<label class="font-label-caps text-label-caps opacity-60 block mb-1">DANH TÁNH</label>
+<p class="font-headline-md text-headline-md border-b-2 border-outline-variant">CHIẾN SĨ CAO BẰNG</p>
+</div>
+<div>
+<label class="font-label-caps text-label-caps opacity-60 block mb-1">QUÂN SỐ (ID)</label>
+<p class="font-document-text text-document-text text-on-surface">VM-1945-001</p>
+</div>
+<div>
+<label class="font-label-caps text-label-caps opacity-60 block mb-1">THƯ ĐIỆN TỬ</label>
+<p class="font-document-text text-document-text text-on-surface">dongchi@vietminh.vn</p>
+</div>
+<div class="flex items-end">
+<button class="bg-primary text-on-primary px-6 py-2 border-2 border-on-surface font-label-caps text-label-caps hover:bg-surface-tint pixel-button-active transition-all">
+                                        ĐĂNG XUẤT
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Âm thanh -->
+<section class="md:col-span-5 bg-white/50 border-4 border-on-surface p-gutter pixel-border">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">volume_up</span>
+                                ÂM THANH
+                            </h3>
+<button class="text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volume_off</span>
+</button>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>TỔNG THỂ</span>
+<span>80%</span>
+</div>
+<input class="w-full" type="range" value="80"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>ÂM NHẠC</span>
+<span>65%</span>
+</div>
+<input class="w-full" type="range" value="65"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>HIỆU ỨNG (SFX)</span>
+<span>90%</span>
+</div>
+<input class="w-full" type="range" value="90"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>LỜI THOẠI</span>
+<span>100%</span>
+</div>
+<input class="w-full" type="range" value="100"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Hiển thị -->
+<section class="md:col-span-7 bg-white/50 border-4 border-on-surface p-gutter pixel-border space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined">monitor</span>
+                            HIỂN THỊ
+                        </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps opacity-70">ĐỘ PHÂN GIẢI</label>
+<select class="w-full bg-surface-container border-2 border-on-surface font-document-text p-1 focus:ring-0">
+<option>1920 x 1080</option>
+<option>1600 x 900</option>
+<option>1280 x 720</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps opacity-70">TỶ LỆ KHUNG HÌNH</label>
+<select class="w-full bg-surface-container border-2 border-on-surface font-document-text p-1 focus:ring-0">
+<option>16:9 (Mặc định)</option>
+<option>4:3 (Cổ điển)</option>
+<option>21:9 (Rộng)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps opacity-70">GIỚI HẠN FPS</label>
+<div class="flex gap-2">
+<button class="flex-1 py-1 border-2 border-on-surface bg-surface-container font-label-caps hover:bg-secondary-container">30</button>
+<button class="flex-1 py-1 border-2 border-on-surface bg-secondary-container font-label-caps">60</button>
+<button class="flex-1 py-1 border-2 border-on-surface bg-surface-container font-label-caps hover:bg-secondary-container">120</button>
+</div>
+</div>
+<div class="flex items-end pb-1">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-12 h-6 bg-surface-variant border-2 border-on-surface relative group-hover:bg-outline-variant transition-colors">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface"></div>
+</div>
+<span class="font-label-caps text-label-caps">TOÀN MÀN HÌNH</span>
+</label>
+</div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>ĐỘ SÁNG</span>
+<span>50%</span>
+</div>
+<input class="w-full" type="range" value="50"/>
+</div>
+<div class="flex items-center gap-4 pt-2">
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-6 h-6 border-2 border-on-surface bg-white peer-checked:bg-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-sm scale-0 peer-checked:scale-100 transition-transform">check</span>
+</div>
+<span class="font-label-caps text-label-caps">HIỆN CHỈ SỐ FPS</span>
+</label>
+</div>
+</section>
+<!-- NEW Section 5: Gameplay -->
+<section class="md:col-span-6 bg-white/50 border-4 border-on-surface p-gutter pixel-border space-y-6">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined">videogame_asset</span>
+        GAMEPLAY
+    </h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps opacity-70">MỨC ĐỘ KHÓ</label>
+<div class="flex gap-2">
+<button class="flex-1 py-1 border-2 border-on-surface bg-surface-container font-label-caps hover:bg-secondary-container">DỄ</button>
+<button class="flex-1 py-1 border-2 border-on-surface bg-secondary-container font-label-caps">VỪA</button>
+<button class="flex-1 py-1 border-2 border-on-surface bg-surface-container font-label-caps hover:bg-secondary-container">KHÓ</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps opacity-70">NGÔN NGỮ</label>
+<select class="w-full bg-surface-container border-2 border-on-surface font-document-text p-1 focus:ring-0">
+<option>Tiếng Việt</option>
+<option>English</option>
+</select>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex items-center justify-between p-2 border-2 border-on-surface bg-surface-container/30 cursor-pointer">
+<span class="font-label-caps text-[11px]">GỢI Ý TRONG GAME</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-1.5 h-1.5 bg-on-surface transition-all peer-checked:left-6 peer-checked:bg-white"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-2 border-2 border-on-surface bg-surface-container/30 cursor-pointer">
+<span class="font-label-caps text-[11px]">TỰ LƯU</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-1.5 h-1.5 bg-on-surface transition-all peer-checked:left-6 peer-checked:bg-white"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-2 border-2 border-on-surface bg-surface-container/30 cursor-pointer">
+<span class="font-label-caps text-[11px]">HIỆU ỨNG RUNG</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-1.5 h-1.5 bg-on-surface transition-all peer-checked:left-6 peer-checked:bg-white"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- NEW Section 6: Quyền riêng tư -->
+<section class="md:col-span-6 bg-white/50 border-4 border-on-surface p-gutter pixel-border space-y-6">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined">shield</span>
+        QUYỀN RIÊNG TƯ
+    </h3>
+<div class="space-y-4">
+<label class="flex items-center justify-between p-3 border-2 border-on-surface bg-surface-container/30 cursor-pointer hover:bg-surface-variant/50 transition-colors">
+<span class="font-label-caps text-label-caps">HIỂN THỊ TRẠNG THÁI ONLINE</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-3 border-2 border-on-surface bg-surface-container/30 cursor-pointer hover:bg-surface-variant/50 transition-colors">
+<span class="font-label-caps text-label-caps">CHO PHÉP KẾT BẠN</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-3 border-2 border-on-surface bg-surface-container/30 cursor-pointer hover:bg-surface-variant/50 transition-colors">
+<span class="font-label-caps text-label-caps">CHO PHÉP XEM HỒ SƠ</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 4: Điều khiển -->
+<section class="md:col-span-12 bg-white/50 border-4 border-on-surface p-gutter pixel-border">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">sports_esports</span>
+                                ĐIỀU KHIỂN
+                            </h3>
+<div class="flex gap-4">
+<button class="bg-secondary-container text-on-surface px-4 py-1 border-2 border-on-surface font-label-caps text-[11px] pixel-button-active">THAY ĐỔI PHÍM</button>
+<button class="bg-white text-on-surface px-4 py-1 border-2 border-on-surface font-label-caps text-[11px] pixel-button-active">KHÔI PHỤC MẶC ĐỊNH</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span>ĐỘ NHẠY CHUỘT</span>
+<span>1.2x</span>
+</div>
+<input class="w-full" max="5" min="0" step="0.1" type="range" value="1.2"/>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<label class="flex items-center justify-between p-3 bg-surface-container border-2 border-on-surface cursor-pointer group hover:bg-surface-variant transition-colors">
+<span class="font-label-caps text-label-caps">ĐẢO NGƯỢC TRỤC Y</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-3 bg-surface-container border-2 border-on-surface cursor-pointer group hover:bg-surface-variant transition-colors">
+<span class="font-label-caps text-label-caps">RUNG TAY CẦM</span>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- NEW Section 7: Dữ liệu -->
+<section class="md:col-span-12 bg-white/50 border-4 border-on-surface p-gutter pixel-border">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined">database</span>
+        DỮ LIỆU
+    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="flex items-center justify-between p-3 bg-surface-container border-2 border-on-surface cursor-pointer group hover:bg-surface-variant transition-colors">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps">ĐỒNG BỘ CLOUD</span>
+<span class="text-[10px] opacity-60">Tự động sao lưu tiến trình lên máy chủ</span>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-white border-2 border-on-surface relative transition-colors peer-checked:bg-primary">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface transition-all peer-checked:left-7 peer-checked:bg-white"></div>
+</div>
+</label>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-container text-on-surface px-4 py-3 border-2 border-on-surface font-label-caps text-label-caps pixel-button-active flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span>
+                    LƯU TIẾN TRÌNH
+                </button>
+<button class="flex-1 bg-surface-container text-on-surface px-4 py-3 border-2 border-on-surface font-label-caps text-label-caps pixel-button-active flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">restore</span>
+                    KHÔI PHỤC DỮ LIỆU
+                </button>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<div class="p-4 border-2 border-error/30 bg-error-container/20 space-y-3">
+<p class="font-body-sm text-body-sm text-error italic">Khu vực nguy hiểm: Hành động này không thể hoàn tác.</p>
+<button class="w-full bg-error text-on-error px-4 py-3 border-2 border-on-surface font-label-caps text-label-caps pixel-button-active flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">delete_forever</span>
+                    XÓA DỮ LIỆU CỤC BỘ
+                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-low border-t-2 border-outline z-50 flex flex-col md:flex-row justify-between items-center px-margin-lg py-margin-sm w-full">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.</p>
+<div class="flex gap-6 mt-2 md:mt-0">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#">ĐIỀU KHOẢN</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#">LỊCH SỬ</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#">LIÊN HỆ</a>
+</div>
+</footer>
+<!-- Atmosphere Effects -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Settings panel updated with new Gameplay, Privacy, and Data sections.");
+        });
+    </script>
+</body></html>

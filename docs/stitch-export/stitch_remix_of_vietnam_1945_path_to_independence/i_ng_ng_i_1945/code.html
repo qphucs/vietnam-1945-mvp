@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Đồng Đội | VIỆT MINH: 1945</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;family=Courier+Prime&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#e9c400",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdad6",
+                    "background": "#fbf9f8",
+                    "surface": "#fbf9f8",
+                    "on-primary-fixed": "#410003",
+                    "secondary-container": "#fcd400",
+                    "secondary": "#705d00",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-surface": "#303030",
+                    "on-secondary-container": "#6e5c00",
+                    "surface-variant": "#e4e2e1",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-highest": "#e4e2e1",
+                    "on-tertiary-fixed-variant": "#584324",
+                    "on-surface": "#1b1c1c",
+                    "on-secondary-fixed": "#221b00",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#ffb4ac",
+                    "primary": "#8f000d",
+                    "outline": "#8e706d",
+                    "on-background": "#1b1c1c",
+                    "surface-container-high": "#eae8e7",
+                    "tertiary": "#564122",
+                    "surface-bright": "#fbf9f8",
+                    "on-surface-variant": "#5a403e",
+                    "on-secondary-fixed-variant": "#544600",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#e1c299",
+                    "on-tertiary-fixed": "#281801",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#92030f",
+                    "surface-container": "#f0eded",
+                    "primary-container": "#b22222",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#b52424",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#e2beba",
+                    "tertiary-container": "#6f5837",
+                    "primary-fixed-dim": "#ffb4ac",
+                    "inverse-on-surface": "#f3f0f0",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#feddb3",
+                    "secondary-fixed": "#ffe16d",
+                    "on-primary-container": "#ffc8c2",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#f0d0a6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "pixel-unit": "4px",
+                    "margin-lg": "48px",
+                    "margin-sm": "8px",
+                    "margin-md": "24px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-caps": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "document-text": ["Courier Prime"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1rem", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "document-text": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .pixel-border {
+            box-shadow: 
+                0 -4px 0 0 #1b1c1c,
+                0 4px 0 0 #1b1c1c,
+                -4px 0 0 0 #1b1c1c,
+                4px 0 0 0 #1b1c1c;
+        }
+
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+            background-color: #fbf9f8;
+        }
+
+        .active-card {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #1b1c1c !important;
+            border-color: #8f000d !important;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #1b1c1c;
+            white-space: nowrap;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #1b1c1c; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex h-screen overflow-hidden paper-texture">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-full w-64 bg-surface dark:bg-surface-dim border-r-4 border-on-surface shadow-[4px_0px_0px_0px_rgba(27,28,28,1)] p-gutter gap-4 z-10 shrink-0">
+<!-- Header / Avatar Area -->
+<div class="flex flex-col gap-2 mb-6">
+<div class="w-16 h-16 bg-surface-container-high border-2 border-on-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed 2D pixel art portrait of a Vietnamese revolutionary soldier from 1945. The character wears a simple green pith helmet with a gold star and a rugged brown tunic. The art style uses a limited, muted color palette with heavy black outlines and coarse pixelation, mimicking early 90s tactical RPGs. The background is a simple khaki texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn84wwxLW1Ia4_jSb7D8siLlAnk-L3djNsvzkoaWUrEcaIwP0PC0lySzODs0o7HfG1PtlIOlIKSRQpoCLuZIdFFpyBYSpJTm6tOA71a8-KL6wOyB034CweDJlho8niYQ8_2e7FNsTujUBvqbFl0F4rZ4ll3wOnYTku8HEMmSkDWGxs54d74tbxgNCWhs5T1Cl56O_N3jP0BhJMkCjfWQZeJgYW1vvFufdDPcMUhV0hUYEA_uoOZaGE2aYANJEpH0loEc22ZdTlPb1d">
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed uppercase leading-tight">CHIẾN SĨ CAO BẰNG</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">Cấp độ: Đội viên</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-2 flex-grow">
+<!-- Nhiệm Vụ -->
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform border-2 border-transparent active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-caps text-label-caps uppercase">Nhiệm Vụ</span>
+</a>
+<!-- Hành Trang -->
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform border-2 border-transparent active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="backpack">backpack</span>
+<span class="font-label-caps text-label-caps uppercase">Hành Trang</span>
+</a>
+<!-- Đồng Đội (ACTIVE) -->
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-2 border-on-surface hover:translate-x-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-caps text-label-caps uppercase">Đồng Đội</span>
+</a>
+<!-- Nhật Ký -->
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform border-2 border-transparent active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps uppercase">Nhật Ký</span>
+</a>
+</nav>
+<!-- CTA & Footer Tabs -->
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-3 border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(27,28,28,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
+                BẢN ĐỒ CHIẾN KHU
+            </button>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps uppercase">Đăng Xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas Area -->
+<main class="flex-grow flex flex-col relative overflow-y-auto">
+<!-- TopAppBar Context -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-margin-lg py-gutter bg-surface-container border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)]">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">VIỆT MINH: 1945</h1>
+<div class="hidden md:flex gap-6 ml-8">
+<span class="font-body-lg text-body-lg text-on-surface-variant font-medium">CHIẾN DỊCH</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant font-medium">BẢN ĐỒ</span>
+<span class="font-body-lg text-body-lg text-primary font-bold border-b-2 border-primary">NHÂN VẬT</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant font-medium">LỊCH SỬ</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-primary hover:text-on-primary p-1 transition-colors active:translate-x-[2px] active:translate-y-[2px]" data-icon="settings">settings</button>
+<button class="material-symbols-outlined text-primary hover:bg-primary hover:text-on-primary p-1 transition-colors active:translate-x-[2px] active:translate-y-[2px]" data-icon="help">help</button>
+</div>
+</header>
+<!-- Content Body -->
+<div class="p-margin-lg max-w-6xl mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-12 border-l-4 border-primary pl-6">
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-2">Đội Ngũ Kháng Chiến</h3>
+<p class="font-document-text text-document-text max-w-2xl text-on-surface-variant italic">
+                    "Tổ quốc trên hết. Toàn bộ tiểu đội đã sẵn sàng cho chiến dịch Thu-Đông sắp tới tại vùng biên giới phía Bắc."
+                </p>
+</div>
+<!-- Bento Grid Character Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Character Card 1: Liên lạc viên -->
+<div class="group relative bg-surface border-4 border-on-surface p-4 shadow-[8px_8px_0px_0px_rgba(27,28,28,1)] hover:shadow-[4px_4px_0px_0px_rgba(143,0,13,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container-high border-2 border-on-surface mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A retro 2D pixel art illustration of a young Vietnamese female courier from the 1945 revolution era. She wears a simple conical hat and a black silk tunic, holding a small satchel. The background depicts a misty jungle path in subtle green and brown pixel tones. High-contrast outlines, vibrant but weathered colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkVqezAVt6LI0aAfa5ZKdU9AJx-GmCppVYI5g8oi-kfdEiGTnpjtig4DwEBf0E-TS1LSiAeoRGv1kLLHWg53eTx0cNsUK7-drxndO1AlU79iwFREnjeUfJfUzm40tq2Joi4DSm3FWLaB3LePdX4V6AuMpPnT-YqB9Sx21RZOHPsY-shM0e9YsUYMQ0ktuGSncPm-SUUJYO_kQJHTaGrT184pVUz8dOzG1Cwlq9rGZhvF94RvliVuytr3Ao1yUpu0SIpWy5gLNPd2tJ">
+<div class="absolute top-2 right-2 bg-primary text-on-primary px-2 py-1 border-2 border-on-surface font-label-caps text-[10px]">CƠ ĐỘNG</div>
+</div>
+<div class="space-y-1">
+<span class="font-label-caps text-label-caps text-primary uppercase">Liên lạc viên</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">NGUYỄN THỊ MINH</h4>
+<div class="h-1 w-full bg-outline-variant mt-2 mb-4">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-document-text line-clamp-3">
+                            Chuyên gia di chuyển âm thầm qua các trạm gác. Có khả năng truyền tin nhanh chóng giữa các chiến khu mà không bị phát hiện.
+                        </p>
+</div>
+</div>
+<!-- Character Card 2: Tay súng du kích (ACTIVE/SELECTED) -->
+<div class="group relative bg-surface border-4 border-primary p-4 shadow-[8px_8px_0px_0px_rgba(143,0,13,1)] active-card cursor-pointer">
+<div class="aspect-square bg-surface-container-high border-2 border-on-surface mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A detailed 2D pixel art character design of a rugged Vietnamese guerrilla soldier. He holds a classic bolt-action rifle and wears a bandolier of bullets over a faded olive shirt. The background is a dawn sky over limestone mountains. Sharp pixel edges, limited color palette dominated by deep reds and earthy browns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByb-6yQDL6zTyIyZMpwC-x0GyBRPXr3SNEABoFIun2z9s2rKZiL7Lx7bNXktx8u-FdLYfK_GMpPG1kZvPzyIqvDZYDI7WTaiiEkoMnIVR0PiC-Pe43C0AycFNB9OowM1q-fZMJvolrr1kDTkB6NONlMzxLoDPH0rV0sU42airSF9M-QMYHfAYAb82AKG_jqgPJFYdhbVQhklND5B956wdwbh-i0YrbC0DD7kIZuJDB9Hq_KxQ8zsck8OP8b3JlHVIGgm0yyr40_Sc7">
+<div class="absolute top-2 right-2 bg-secondary-container text-on-secondary-container px-2 py-1 border-2 border-on-surface font-label-caps text-[10px]">TẤN CÔNG</div>
+<div class="absolute bottom-0 left-0 right-0 bg-primary/90 text-on-primary p-1 text-center font-label-caps text-[10px] uppercase tracking-widest">Đang Chọn</div>
+</div>
+<div class="space-y-1">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold">Tay súng du kích</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">TRẦN VĂN QUYẾT</h4>
+<div class="h-1 w-full bg-outline-variant mt-2 mb-4">
+<div class="h-full bg-primary w-[92%] shadow-[0_0_8px_#8f000d]"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-document-text">
+                            Thiện xạ từ vùng núi rừng Cao Bằng. Am hiểu địa hình và có khả năng phục kích bất ngờ gây thiệt hại lớn cho đối phương.
+                        </p>
+</div>
+<!-- Selection Star -->
+<div class="absolute -top-3 -left-3 bg-secondary-fixed-dim border-2 border-on-surface p-1 shadow-[2px_2px_0px_0px_rgba(27,28,28,1)]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Character Card 3: Cán bộ tuyên truyền -->
+<div class="group relative bg-surface border-4 border-on-surface p-4 shadow-[8px_8px_0px_0px_rgba(27,28,28,1)] hover:shadow-[4px_4px_0px_0px_rgba(143,0,13,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container-high border-2 border-on-surface mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A pixel art portrait of an intellectual Vietnamese revolutionary cadre. He wears round glasses and a simple brown shirt, holding a stack of propaganda leaflets. The background is a brick wall with a faint revolutionary poster. Retro game aesthetic with high-key lighting and a palette of yellow, red, and charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTqhhqKhuKs7MeTCT7fXaqPGzxyCVqLakMBRs0niAAcTjQmLSxG7d3_0kCZK-tBtlO0EW0eux2THcWHpIXTzvNS9ps1YQ-utCZ8zCNIFGVl9gqINCakqVrHFCTdtX9enqPMY-yx2kPJ2g_iIE8_HZujtQzBmkFSS2dDpAgT_yOK8kQknscPluULH4YSnlCFYvFfYHFjcfayAT8SkJg345i2vrLh4SNaKEoxhRGZBHonWy5VZtn3P2KPrlnth9WKXMhl3jRyZVQ4dtv">
+<div class="absolute top-2 right-2 bg-tertiary-container text-on-tertiary-container px-2 py-1 border-2 border-on-surface font-label-caps text-[10px]">HỖ TRỢ</div>
+</div>
+<div class="space-y-1">
+<span class="font-label-caps text-label-caps text-primary uppercase">Cán bộ tuyên truyền</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">LÊ VĂN GIẢNG</h4>
+<div class="h-1 w-full bg-outline-variant mt-2 mb-4">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-document-text line-clamp-3">
+                            Bậc thầy về vận động quần chúng. Tăng cường tinh thần chiến đấu cho đồng đội và thuyết phục người dân ủng hộ cách mạng.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Squad Stats & Details Section -->
+<div class="mt-16 bg-surface-container-low border-4 border-on-surface p-8 shadow-[8px_8px_0px_0px_rgba(27,28,28,1)] flex flex-col md:flex-row gap-8">
+<div class="flex-1 space-y-4">
+<h5 class="font-label-caps text-label-caps text-primary border-b-2 border-primary inline-block mb-4">THÔNG SỐ TIỂU ĐỘI</h5>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm uppercase font-bold">Lòng dân:</span>
+<span class="font-body-sm text-body-sm font-document-text text-primary">88%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest border-2 border-on-surface">
+<div class="h-full bg-secondary w-[88%]"></div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-body-sm text-body-sm uppercase font-bold">Nhu yếu phẩm:</span>
+<span class="font-body-sm text-body-sm font-document-text text-primary">12 NGÀY</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest border-2 border-on-surface">
+<div class="h-full bg-tertiary w-[45%]"></div>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container border-2 border-dashed border-outline p-4 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2" data-icon="flag" style="font-variation-settings: 'FILL' 1;">flag</span>
+<h6 class="font-label-caps text-label-caps text-on-surface">MỤC TIÊU TIẾP THEO</h6>
+<p class="font-document-text text-body-sm mt-2">Giải phóng đồn Đông Khê, mở đường liên lạc sang biên giới.</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto flex flex-col md:flex-row justify-between items-center px-margin-lg py-margin-sm w-full bg-surface-container-highest dark:bg-surface-container-low border-t-2 border-outline">
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase">© 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.</p>
+<div class="flex gap-6 mt-2 md:mt-0">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Điều khoản</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Lịch sử</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Liên hệ</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for cards
+        const cards = document.querySelectorAll('.group.cursor-pointer');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => {
+                    c.classList.remove('active-card', 'border-primary', 'shadow-[8px_8px_0px_0px_rgba(143,0,13,1)]');
+                    c.classList.add('border-on-surface', 'shadow-[8px_8px_0px_0px_rgba(27,28,28,1)]');
+                    const badge = c.querySelector('.absolute.bottom-0');
+                    if(badge) badge.classList.add('hidden');
+                    const star = c.querySelector('.absolute.-top-3');
+                    if(star) star.classList.add('hidden');
+                });
+                card.classList.add('active-card', 'border-primary', 'shadow-[8px_8px_0px_0px_rgba(143,0,13,1)]');
+                card.classList.remove('border-on-surface', 'shadow-[8px_8px_0px_0px_rgba(27,28,28,1)]');
+                
+                // Toggle active sub-elements if they don't exist, this is a simplified demo
+            });
+        });
+    </script>
+</body></html>

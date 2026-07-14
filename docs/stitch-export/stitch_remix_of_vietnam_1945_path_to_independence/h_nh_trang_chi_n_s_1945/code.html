@@ -1,0 +1,346 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VIỆT MINH: 1945 - Hành Trang</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;family=Courier+Prime&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#e9c400",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdad6",
+                        "background": "#fbf9f8",
+                        "surface": "#fbf9f8",
+                        "on-primary-fixed": "#410003",
+                        "secondary-container": "#fcd400",
+                        "secondary": "#705d00",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-surface": "#303030",
+                        "on-secondary-container": "#6e5c00",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#584324",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed": "#221b00",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb4ac",
+                        "primary": "#8f000d",
+                        "outline": "#8e706d",
+                        "on-background": "#1b1c1c",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary": "#564122",
+                        "surface-bright": "#fbf9f8",
+                        "on-surface-variant": "#5a403e",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e1c299",
+                        "on-tertiary-fixed": "#281801",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#92030f",
+                        "surface-container": "#f0eded",
+                        "primary-container": "#b22222",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#b52424",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e2beba",
+                        "tertiary-container": "#6f5837",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#feddb3",
+                        "secondary-fixed": "#ffe16d",
+                        "on-primary-container": "#ffc8c2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#f0d0a6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "pixel-unit": "4px",
+                        "margin-lg": "48px",
+                        "margin-sm": "8px",
+                        "margin-md": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-caps": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "document-text": ["Courier Prime"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1rem", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "document-text": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f8;
+            background-image: 
+                linear-gradient(rgba(27, 28, 28, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(27, 28, 28, 0.05) 1px, transparent 1px);
+            background-size: 4px 4px;
+            image-rendering: pixelated;
+        }
+
+        .pixel-border-heavy {
+            border: 4px solid #1b1c1c;
+            box-shadow: 4px 4px 0px 0px #1b1c1c;
+        }
+
+        .pixel-border-light {
+            border: 2px solid #1b1c1c;
+        }
+
+        .vintage-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+        }
+
+        .item-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1b1c1c;
+        }
+
+        .item-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #1b1c1c;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .scroll-custom::-webkit-scrollbar {
+            width: 8px;
+        }
+        .scroll-custom::-webkit-scrollbar-track {
+            background: #f0eded;
+        }
+        .scroll-custom::-webkit-scrollbar-thumb {
+            background: #1b1c1c;
+            border: 2px solid #f0eded;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden font-body-lg text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-full w-64 bg-surface dark:bg-surface-dim border-r-4 border-on-surface p-gutter gap-4 shadow-[4px_0px_0px_0px_rgba(27,28,28,1)] z-20">
+<div class="mb-6">
+<h1 class="font-headline-md text-headline-md text-primary mb-1 uppercase">CHIẾN SĨ CAO BẰNG</h1>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 pixel-border-light bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A detailed pixel art avatar of a young Vietnamese revolutionary fighter from 1945, wearing a classic brown uniform and a palm-leaf hat. The style is 16-bit retro aesthetic with a limited earth-tone color palette, set against a warm parchment background. The lighting is flat but iconic, reflecting the heroic poster art of the era." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD2DHNS_YAo-WtSvuk2AZKn4VpWXP1r_bOySdjf_MjcoDoYB9bzW5ClFRgdwRyiwhqYBX4AF0bYafIg0C4T7QHRnWe5tYha-OMc0NkhJaB4pTVCYMt3EaipbFdmA-zjPuuFD54gh9Jl_QPuzRNd7n11Okct2zlN39AOl325DgGoUMZ7fHXq0GHQvw70iYRQ1ypCyX8I7Zb6PDnkJUsM2gV6Ik98oNCc7dg3MXLKweZ9sA2mh1oVlOtzc1JKMcTMWcNBzcRn-X20Y7X">
+</div>
+<div>
+<p class="font-label-caps text-label-caps uppercase opacity-70">Cấp độ</p>
+<p class="font-body-sm text-body-sm font-bold">Đội viên</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps uppercase">Nhiệm Vụ</span>
+</a>
+<!-- Active Tab: Hành Trang -->
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(27,28,28,1)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">backpack</span>
+<span class="font-label-caps text-label-caps uppercase">Hành Trang</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps uppercase">Đồng Đội</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps uppercase">Nhật Ký</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full py-3 bg-secondary-container border-2 border-on-surface font-label-caps text-label-caps uppercase font-bold text-on-secondary-container hover:translate-x-1 transition-transform active:scale-95">
+                BẢN ĐỒ CHIẾN KHU
+            </button>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps uppercase">Đăng Xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col relative overflow-hidden bg-surface-container">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full px-margin-lg py-gutter max-w-full bg-surface-container dark:bg-surface-container-high border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)] z-10">
+<h2 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed uppercase tracking-tighter">VIỆT MINH: 1945</h2>
+<div class="flex gap-4 items-center">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:translate-y-[2px]">settings</span>
+<span class="material-symbols-outlined text-primary cursor-pointer active:translate-y-[2px]">help</span>
+</div>
+</div>
+</header>
+<!-- Inventory Canvas -->
+<div class="flex-grow p-margin-lg overflow-y-auto scroll-custom vintage-texture">
+<div class="max-w-6xl mx-auto">
+<div class="mb-8 border-l-8 border-primary pl-4">
+<h3 class="font-headline-md text-headline-md uppercase mb-2">Quân Trang &amp; Kỷ Vật</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Mỗi vật dụng mang theo là một minh chứng cho ý chí quật cường. Hãy lựa chọn trang bị phù hợp cho những nhiệm vụ bí mật sắp tới.
+                    </p>
+</div>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Item 1: Pith Helmet -->
+<div class="item-card flex flex-col bg-surface-container-lowest pixel-border-heavy transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant p-gutter flex items-center justify-center relative group overflow-hidden">
+<img class="w-3/4 h-3/4 object-contain" data-alt="A meticulous pixel art depiction of a traditional Vietnamese pith helmet (mũ cối) from the 1940s. The helmet is dark olive green with a small red star emblem on the front. The art style is crisp 2D pixel art with 4-bit shading, emphasizing the texture of the woven material against a neutral, slightly aged paper background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByX57z7r1adeFr9HqsGfO2HCAhL11s3tuVLpDJuCITdlR9z5qI7d4uty4m3xFMXWH_LiwoNIb5UV3dfa9TzECJvIgsIH1dIktJ4Wf5-F3HyAyESkhHUUJ9OkVIFiM5Jf_RYwKzT16IwFeE8ybHm1EyH26qcLk2vAVfQMMGp_AqgxPemuL55TFKZSKQKtNy1w5u_8aHKCkrhflrnZahr7UIySxc_f0RGxXLIuhwq0zPmr_lbRn6nOWtjSDf2ud5sZ3YgscwYabbfKml">
+<div class="absolute top-2 right-2 bg-primary px-2 py-1 border-2 border-on-surface">
+<p class="text-[10px] font-label-caps text-on-primary">BẢO VỆ</p>
+</div>
+</div>
+<div class="p-4 border-t-2 border-on-surface flex-grow flex flex-col">
+<h4 class="font-headline-md text-[18px] mb-2">Mũ Cối</h4>
+<p class="font-document-text text-body-sm text-on-surface-variant flex-grow italic">
+                                Biểu tượng của người chiến sĩ cách mạng, che nắng che mưa nơi chiến khu Việt Bắc.
+                            </p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-secondary font-bold">+5 Phòng thủ</span>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Canteen -->
+<div class="item-card flex flex-col bg-surface-container-lowest pixel-border-heavy transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant p-gutter flex items-center justify-center relative overflow-hidden">
+<img class="w-3/4 h-3/4 object-contain" data-alt="Detailed pixel art of a vintage metal canteen used by soldiers in the 1945 Vietnamese revolution. The canteen is dented and weathered, with a faded canvas strap and a rusted metal cap. The pixel art style uses warm shadows and highlight points to suggest metallic texture, set in a minimalist historical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoi_Z-fZztPckfSF2Q8SIHWXPkCfHajjSSLJyP-aKsgPFBBmWHZV5JZ8q15xj0ILdnROVMAAOLoSv0ZTtwQTPYCmJkxt1FOE2i2-RYiD5PlZm_qc1IJraSxGOlpZJvBG4ckTQLKAtLH-ixDPpSZGXFN7iResXZDQWh2SwNUs5sqfwkxxy7BwmbceFuLglQnHwyBL3iN08ReFnge6lkBA9TdemcSE7sfur4in60-fR61Wfd5f596vakt1X9XLomK6xuVoq3Pe3o9aHT">
+<div class="absolute top-2 right-2 bg-tertiary px-2 py-1 border-2 border-on-surface">
+<p class="text-[10px] font-label-caps text-on-tertiary">NHU YẾU</p>
+</div>
+</div>
+<div class="p-4 border-t-2 border-on-surface flex-grow flex flex-col">
+<h4 class="font-headline-md text-[18px] mb-2">Bình Tông</h4>
+<p class="font-document-text text-body-sm text-on-surface-variant flex-grow italic">
+                                Bình nước bằng nhôm đã móp méo, đồng hành qua những chặng đường hành quân gian khổ.
+                            </p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-secondary font-bold">Hồi phục 10% HP</span>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Secret Document -->
+<div class="item-card flex flex-col bg-surface-container-lowest pixel-border-heavy transition-all cursor-pointer">
+<div class="aspect-square bg-surface-variant p-gutter flex items-center justify-center relative overflow-hidden">
+<img class="w-3/4 h-3/4 object-contain" data-alt="Pixel art illustration of a folded, secret document with a red 'BẢN MẬT' stamp on the corner. The paper is yellowed and brittle, tied with a simple piece of twine. The visual style is 2D pixel art with strong charcoal black borders and subtle grain textures consistent with a 1945 historical theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYKYzq_y0ELZvcxlP3v4Ls7snE2niuL-YQgwR6hz8thwQnKMxPYmDjLLHNIDMvw55-8wlH28IdKeKRFPR7IPiRW7u58dcfNd8gB1keyt8ED520u__ZspvtXtnfFSxNNCP1cE1CGpVMIuQ81cGM677DA9I5UxIWSxtGhtRBEP5jOb2bJIVjoJIe6VsqLl9PWKUa4cYPCo3kRl-sYTumfQbGW599Qqw1ocSkX9ErTHd8hxC-YWRRZns28McM7aRxe0ObGaAqjjvIcSB7">
+<div class="absolute top-2 right-2 bg-error px-2 py-1 border-2 border-on-surface">
+<p class="text-[10px] font-label-caps text-on-error">MẬT LỆNH</p>
+</div>
+</div>
+<div class="p-4 border-t-2 border-on-surface flex-grow flex flex-col">
+<h4 class="font-headline-md text-[18px] mb-2">Tài Liệu Mật</h4>
+<p class="font-document-text text-body-sm text-on-surface-variant flex-grow italic">
+                                Bản thảo về kế hoạch Tổng khởi nghĩa tháng Tám, tuyệt đối không được để rơi vào tay địch.
+                            </p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-secondary font-bold">Vật phẩm nhiệm vụ</span>
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+</div>
+</div>
+</div>
+<!-- Item 4: Red Scarf -->
+<div class="item-card flex flex-col bg-surface-container-lowest pixel-border-heavy transition-all cursor-pointer border-dashed">
+<div class="aspect-square bg-surface-variant p-gutter flex items-center justify-center relative overflow-hidden">
+<img class="w-3/4 h-3/4 object-contain" data-alt="Vibrant pixel art of a folded red silk scarf, a symbol of the revolutionary vanguard in 1945 Vietnam. The fabric shows subtle pixelated folds and a bright crimson color, designed with high contrast against a pale background to reflect the patriotic fervor of the era. Heritage pixel art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8z45Q-_b5kS8AH_CExyr0Mjqm_zH9xaEaxWlIOEKagAShbSECaVtACihivyOuwI56zWdog4r3MZje8a5i0W75D7ToNtmVA3I_ZcFTpv1MBFMSMtW5fHZMFfHGDgRf41jdj98hr2qB1b3rkKNGtYmZvXQ9mcw1yYBsNlAjWzEYLwd4CtBgUN2UiL2l_FUK23mrbOx3RMtINEVekMIcJ662X9O_jGENK6Z2Z7b2kaPcASDZLCBzFN040oR0l5stKTQVyyk_xJMTbY9z">
+<div class="absolute top-2 right-2 bg-primary px-2 py-1 border-2 border-on-surface">
+<p class="text-[10px] font-label-caps text-on-primary">DANH DỰ</p>
+</div>
+</div>
+<div class="p-4 border-t-2 border-on-surface flex-grow flex flex-col">
+<h4 class="font-headline-md text-[18px] mb-2">Khăn Đỏ</h4>
+<p class="font-document-text text-body-sm text-on-surface-variant flex-grow italic">
+                                Màu cờ sắc thắm trên vai, tiếp thêm lòng quả cảm trong từng trận đánh.
+                            </p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-secondary font-bold">+2 Tinh thần</span>
+<span class="material-symbols-outlined text-on-surface-variant">favorite</span>
+</div>
+</div>
+</div>
+<!-- Empty Slots for Grid Consistency -->
+<div class="flex flex-col bg-surface-container-low border-4 border-dashed border-outline-variant opacity-40 p-gutter items-center justify-center min-h-[300px]">
+<span class="material-symbols-outlined text-4xl mb-2">add</span>
+<p class="font-label-caps text-label-caps">Trống</p>
+</div>
+<div class="flex flex-col bg-surface-container-low border-4 border-dashed border-outline-variant opacity-40 p-gutter items-center justify-center min-h-[300px]">
+<span class="material-symbols-outlined text-4xl mb-2">add</span>
+<p class="font-label-caps text-label-caps">Trống</p>
+</div>
+</div>
+<!-- Footer Component Inside Canvas -->
+<footer class="mt-margin-lg flex flex-col md:flex-row justify-between items-center px-margin-lg py-margin-sm w-full border-t-2 border-outline bg-surface-container-highest dark:bg-surface-container-low">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.</p>
+<div class="flex gap-margin-md mt-4 md:mt-0">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Điều khoản</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline text-primary" href="#">Lịch sử</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Liên hệ</a>
+</div>
+</footer>
+</div>
+</div>
+<!-- Detail Overlay (Right Side - Desktop) -->
+<div class="hidden xl:block absolute right-12 top-32 w-80 bg-surface-container-lowest pixel-border-heavy p-6 z-10 pointer-events-none opacity-90">
+<div class="border-b-2 border-on-surface pb-4 mb-4">
+<p class="font-label-caps text-label-caps text-primary uppercase mb-1">Chi tiết vật phẩm</p>
+<h5 class="font-headline-md text-[20px]">Thông tin lịch sử</h5>
+</div>
+<div class="space-y-4">
+<p class="font-document-text text-body-sm leading-relaxed">
+                    Hầu hết trang bị của quân ta thời kỳ này đều là vật dụng thô sơ hoặc thu được của quân địch. 
+                    Mỗi mảnh vải, mỗi chiếc bát đều thấm đẫm tình quân dân và tinh thần vượt khó.
+                </p>
+<div class="bg-secondary-fixed text-on-secondary-fixed p-3 border-2 border-on-surface text-[12px] font-bold">
+                    Mẹo: Một số vật phẩm có thể kết hợp với nhau tại Trạm Liên Lạc.
+                </div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Specific to Inventory -->
+<button class="fixed bottom-margin-lg right-margin-lg w-16 h-16 bg-primary border-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)] flex items-center justify-center text-on-primary hover:translate-x-1 hover:-translate-y-1 transition-transform active:translate-x-0 active:translate-y-0 active:shadow-none z-30">
+<span class="material-symbols-outlined text-3xl">inventory_2</span>
+</button>
+<script>
+        // Micro-interaction for item cards
+        document.querySelectorAll('.item-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Simple visual feedback
+                card.style.borderColor = '#8f000d'; // Primary red
+                setTimeout(() => {
+                    card.style.borderColor = '#1b1c1c';
+                }, 200);
+            });
+        });
+
+        // Atmospheric effect: Subtle typewriter effect on document text (if needed)
+        // For static rendering, we rely on the styling provided.
+    </script>
+</body></html>

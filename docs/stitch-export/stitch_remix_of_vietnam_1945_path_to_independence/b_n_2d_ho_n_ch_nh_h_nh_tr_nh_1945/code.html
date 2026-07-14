@@ -1,0 +1,398 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VIỆT MINH: 1945 - Bản đồ Chiến khu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&amp;family=Be+Vietnam+Pro:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+        --vintage-paper: #fbf9f8;
+        --charcoal: #1b1c1c;
+        --deep-red: #b22222;
+        --golden: #fcd400;
+        --forest-green: #2d5a27;
+        --path-brown: #d2b48c;
+    }
+    body {
+        font-family: "Be Vietnam Pro", sans-serif;
+        background-color: var(--vintage-paper);
+        color: var(--charcoal);
+        overflow: hidden;
+        height: 100vh
+    }
+    .pixel-border {
+        border: 4px solid var(--charcoal);
+        box-shadow: 4px 4px 0 0 var(--charcoal)
+    }
+    .pixel-border-thin {
+        border: 2px solid var(--charcoal);
+        box-shadow: 2px 2px 0 0 var(--charcoal)
+    }
+    .typewriter {
+        font-family: "Courier Prime", monospace
+    }
+    /* Enhanced World Map Styling */
+    .map-canvas {
+        background-color: #e5e5e5;
+        background-image: 
+            linear-gradient(rgba(251, 249, 248, 0.4), rgba(251, 249, 248, 0.4)),
+            url('https://www.transparenttextures.com/patterns/parchment.png');
+        position: relative;
+        overflow: hidden;
+        width: 200%; /* Larger than container for panning */
+        height: 200%;
+        left: -50%;
+        top: -50%;
+    }
+    .terrain-forest {
+        background-color: var(--forest-green);
+        opacity: 0.3;
+        mask-image: radial-gradient(circle, black 40%, transparent 70%);
+    }
+    .dirt-path {
+        background: repeating-linear-gradient(45deg, var(--path-brown), var(--path-brown) 10px, #c3a17a 10px, #c3a17a 20px);
+        height: 60px;
+        width: 100%;
+        position: absolute;
+        top: 60%;
+        transform: rotate(-5deg);
+    }
+    .village-area {
+        background: radial-gradient(circle, #e0d0b0 0%, transparent 70%);
+        width: 400px;
+        height: 400px;
+        position: absolute;
+    }
+    @keyframes bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    .floating-quest {
+        animation: bob 1.5s ease-in-out infinite
+    }
+    @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 2px var(--golden)); }
+        50% { filter: drop-shadow(0 0 8px var(--golden)); }
+    }
+    .interactable-glow {
+        animation: glow 2s ease-in-out infinite;
+    }
+    .scanline {
+        width: 100%;
+        height: 2px;
+        background: rgba(0, 0, 0, 0.05);
+        position: absolute;
+        top: 0;
+        z-index: 10;
+        pointer-events: none;
+        animation: scanline 8s linear infinite
+    }
+    @keyframes scanline {
+        0% { top: 0; }
+        100% { top: 100%; }
+    }
+    .milestone-active {
+        background-color: var(--deep-red);
+        border-color: var(--golden);
+    }
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0eded",
+                        "surface-bright": "#fbf9f8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#410003",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#303030",
+                        "tertiary": "#564122",
+                        "secondary-container": "#fcd400",
+                        "tertiary-container": "#6f5837",
+                        "surface": "#fbf9f8",
+                        "inverse-primary": "#ffb4ac",
+                        "primary-container": "#b22222",
+                        "surface-container-high": "#eae8e7",
+                        "secondary": "#705d00",
+                        "on-primary-container": "#ffc8c2",
+                        "surface-variant": "#e4e2e1",
+                        "outline": "#8e706d",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-surface": "#1b1c1c",
+                        "primary": "#b22222",
+                        "background": "#fbf9f8"
+                    },
+                    "spacing": {
+                        "margin-sm": "8px",
+                        "gutter": "16px",
+                        "margin-lg": "48px",
+                        "pixel-unit": "4px",
+                        "margin-md": "24px"
+                    },
+                    "fontFamily": {
+                        "document-text": ["Courier Prime"],
+                        "label-caps": ["Be Vietnam Pro"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex flex-row overflow-hidden" data-mode="connect">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-full w-64 bg-surface dark:bg-surface-dim border-r-4 border-on-surface shadow-[4px_0px_0px_0px_rgba(27,28,28,1)] z-50 p-gutter gap-4">
+<div class="mb-4">
+<h2 class="font-headline-md text-headline-md text-primary uppercase leading-tight">Chiến Sĩ Cao Bằng</h2>
+<p class="font-body-sm text-body-sm text-on-surface opacity-70">Cấp độ: Đội viên</p>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-2 border-on-surface font-label-caps text-label-caps transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                Nhiệm Vụ
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant font-label-caps text-label-caps hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">backpack</span>
+                Hành Trang
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant font-label-caps text-label-caps hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Đồng Đội
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant font-label-caps text-label-caps hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+                Nhật Ký
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<button class="bg-primary text-on-primary font-label-caps text-label-caps py-4 border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(27,28,28,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all">
+                BẢN ĐỒ CHIẾN KHU
+            </button>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:text-primary font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Đăng Xuất
+            </a>
+</div>
+</aside>
+<!-- Main Game Canvas -->
+<main class="relative flex-grow flex flex-col overflow-hidden">
+<!-- Top UI: Timeline and Navigation Overlay -->
+<header class="absolute top-0 left-0 w-full z-40 px-margin-md py-4 flex flex-col gap-4">
+<!-- Timeline Progress -->
+<div class="w-full max-w-3xl mx-auto">
+<div class="relative h-2 bg-on-surface/20 border border-on-surface/30 rounded-full">
+<div class="absolute h-full bg-primary w-[33%] rounded-full relative">
+<div class="absolute -right-2 -top-2 w-6 h-6 bg-secondary-container border-2 border-on-surface rotate-45 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] -rotate-45" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Timeline Markers -->
+<div class="absolute flex justify-between w-full -top-1 px-0">
+<div class="w-4 h-4 bg-primary border-2 border-on-surface rounded-full flex items-center justify-center" title="15/08: Chiến khu Việt Bắc">
+<div class="w-1.5 h-1.5 bg-secondary-container rounded-full"></div>
+</div>
+<div class="w-4 h-4 bg-primary border-2 border-on-surface rounded-full flex items-center justify-center" title="19/08: Khởi nghĩa Hà Nội">
+<div class="w-1.5 h-1.5 bg-secondary-container rounded-full"></div>
+</div>
+<div class="w-4 h-4 bg-on-surface/30 border-2 border-on-surface/40 rounded-full" title="25/08: Khởi nghĩa Sài Gòn"></div>
+<div class="w-4 h-4 bg-on-surface/30 border-2 border-on-surface/40 rounded-full" title="02/09: Tuyên ngôn Độc lập"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] font-bold uppercase tracking-widest text-on-surface/70 typewriter">
+<div class="flex flex-col items-start"><span class="text-primary">15/08</span><span>Việt Bắc</span></div>
+<div class="flex flex-col items-center"><span class="text-primary">19/08</span><span>Hà Nội</span></div>
+<div class="flex flex-col items-center"><span class="opacity-50">25/08</span><span>Huế - Sài Gòn</span></div>
+<div class="flex flex-col items-end"><span class="opacity-50">02/09</span><span>Ba Đình</span></div>
+</div>
+</div>
+<!-- Top Nav Bar Content -->
+<div class="flex justify-between items-center w-full px-4 py-2 bg-surface-container/90 pixel-border border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)]">
+<div class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">
+                    VIỆT MINH: 1945
+                </div>
+<div class="flex gap-8">
+<a class="text-primary font-bold border-b-2 border-primary font-body-lg text-body-lg" href="#">BẢN ĐỒ</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-lg text-body-lg" href="#">NHÂN VẬT</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-lg text-body-lg" href="#">LỊCH SỬ</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary">settings</span>
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary">help</span>
+</div>
+</div>
+</header>
+<!-- The 2D World Map Container -->
+<div class="absolute inset-0 z-0 bg-[#d4c5a9]">
+<div class="map-canvas" id="world-map" style="transform: translate(19.4375px, -15.7031px);">
+<!-- Terrain Elements -->
+<div class="dirt-path"></div>
+<!-- Region 1: Viet Bac Forest -->
+<div class="absolute top-[20%] left-[20%] w-96 h-96 terrain-forest rounded-full"></div>
+<div class="absolute top-[25%] left-[22%] group cursor-pointer">
+<div class="mb-2 flex justify-center">
+<div class="w-20 h-20 bg-surface-bright pixel-border-thin flex items-center justify-center p-1 hover:scale-110 transition-transform">
+<img alt="Resistance Base" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_kk_55wN2nL9k_eKLI9otD2k2fJXt_1aISQJczspqzYYjxe4Nodwk46FPL40M_C_g_PVOh4KAMah87RH_h6CezBCXELRIfuQnEcviJHDIscmxPJMo-g3JTcpNpJSLj6RkZTLyRRiw8x5qj0yA6JZJUTaemPwdJq-zndAaQGjYP3r7YLLf8k6nflgbaemR1kbcjCYFLrBd00Vj3HiRh17VKfCS_DjyQHrS1k-r_lmpJMPH6Z6kPbyYDQTtafVkQlvgdDKX1oHBbyTl">
+</div>
+</div>
+<div class="bg-primary text-white text-[10px] px-2 py-0.5 pixel-border-thin uppercase font-bold whitespace-nowrap">15/08: Chiến khu Việt Bắc</div>
+</div>
+<!-- Region 2: Hanoi / Van Phuc -->
+<div class="village-area left-[45%] top-[45%]"></div>
+<div class="absolute left-[50%] top-[55%] group cursor-pointer interactable-glow">
+<div class="mb-2 flex justify-center">
+<div class="w-24 h-24 bg-surface-bright pixel-border-thin p-1 hover:scale-110 transition-transform flex items-center justify-center overflow-hidden">
+<img alt="Hanoi Opera House" class="w-full h-full object-cover scale-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkUtJlgNm71F8Km1jQYJmdFrCMzSEsP8atJGLZh8c8TljdwpB23fhRBELScMHFpHlMa8NrxdZY3yXuxbAyZ-wqYeyOaPw2FPs7ozFKMJ28O1tEQEoy0qrG636FkGwc_R7p2RLDWM5qP943sin7z0u8Z4ZWGWBwlYdP1GoSwydctjEUMkccZFTcXf7YuBT-fwxkgX67iEm-azsfPb6pmG1mP647pSeKhsv_NLU6-7pSyamN4JZC4UrlkoSTW9Qg7yjN9guFmJavRzrF">
+</div>
+</div>
+<div class="bg-primary text-white text-[10px] px-2 py-0.5 pixel-border-thin uppercase font-bold whitespace-nowrap">19/08: Khởi nghĩa Hà Nội</div>
+</div>
+<!-- Locked Region 3: South -->
+<div class="absolute right-[20%] bottom-[20%] opacity-40 grayscale group">
+<div class="mb-2 flex justify-center">
+<div class="w-20 h-20 bg-surface-dim pixel-border-thin flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface/50">lock</span>
+</div>
+</div>
+<div class="bg-on-surface/40 text-surface text-[10px] px-2 py-0.5 pixel-border-thin uppercase font-bold whitespace-nowrap">25/08: Sài Gòn - Gia Định</div>
+</div>
+<!-- NPCs -->
+<!-- NPC: Bộ đội -->
+<div class="absolute left-[48%] top-[58%] flex flex-col items-center gap-1 group z-10">
+<div class="floating-quest mb-1">
+<div class="bg-secondary-container text-on-secondary-container px-2 py-0.5 pixel-border-thin font-bold text-lg leading-none">!</div>
+</div>
+<div class="w-12 h-16 relative">
+<img class="w-full h-full object-contain interactable-glow" data-alt="A small pixel art character of a 1945 Vietnamese Viet Minh soldier" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNwiMf4d_X96JNlqIf2_c-U-YNaVOZN4soWdvXJvvgMeWNDM_6fc6BnzpuA_icaILl_KWeL349iLQqCEZ3eaBOPFPmAlhKUQ5kmigRqUdWYL-efArJgGxYSdjSy-zPuUq61v2CkoaDv7pdFd7SXbzslU-MlIb5Lbut-w8XGSkC8RETomUfnmPupROoHlsXb_NXYL9rMvSv_0UfuI6J4yU9iZiZNwNqa362Jgv7HeNucQ0Eatkg7VPqQjrkWnib5UV6w355XOOShBCr">
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-surface text-[10px] px-2 py-0.5 uppercase tracking-tighter pixel-border-thin">
+                Đồng chí Liên lạc
+            </div>
+</div>
+<!-- Player Character (Refined with IMAGE_17 style) -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-20" id="player">
+<div class="w-16 h-16 relative pixel-border-thin bg-surface p-0.5 overflow-hidden rounded-sm shadow-lg">
+<img class="w-full h-full object-cover object-top" data-alt="Detailed Viet Minh soldier portrait" src="https://lh3.googleusercontent.com/aida/AP1WRLsT0d03utLcexQTVfliHgOv2FpeC5tXc0znx6tBGpDCgMzD1GrHR1-v8n2D-T-ezI6lc9GSwGP7OCejUnOpG3PtxWhApbTRn9wD6Pi91OyzbLT08KFU5OQuDt_Z1SMFauwgbZHwM1U4Hdb8s8Jis2o_6ElA57rfpfg2Bdx7lcz7zkfYRcvIB4P-Un0bDkc4gzX07qq3CYLboJL_lyYF35VCEQIKFu23DPE0Z4dBPiLJVSsCAn2olCGu5CyD">
+</div>
+<div class="mt-2 bg-primary text-secondary-container text-[10px] px-3 py-1 pixel-border-thin font-bold uppercase whitespace-nowrap shadow-md">
+                ĐỘI VIÊN CAO BẰNG
+            </div>
+</div>
+</div>
+</div>
+<!-- Visual Overlay Effects -->
+<div class="scanline"></div>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none mix-blend-overlay z-10"></div>
+<!-- UI Overlay: Right & Bottom Elements -->
+<div class="absolute inset-0 pointer-events-none z-30 flex flex-col p-margin-md justify-between items-end">
+<!-- Mini-map & Stats (Top Right) -->
+<div class="flex flex-col gap-4 items-end mt-32 pointer-events-auto">
+<div class="w-56 h-56 bg-surface-container pixel-border relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-[#d9d2c5] opacity-60"></div>
+<!-- Mini map content representing Vietnam shape -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-48 bg-primary/20 border-x-2 border-primary/40 rotate-12 flex flex-col justify-between p-2">
+<div class="w-4 h-4 bg-primary rounded-full self-start animate-pulse"></div>
+<div class="w-4 h-4 bg-primary/40 rounded-full self-center"></div>
+<div class="w-4 h-4 bg-primary/40 rounded-full self-end"></div>
+</div>
+</div>
+<div class="absolute top-1 left-1 bg-primary text-white text-[9px] px-2 font-bold pixel-border-thin uppercase">TOÀN CẢNH: BẮC BỘ</div>
+<div class="absolute bottom-2 left-2 flex items-center gap-1 opacity-70">
+<span class="material-symbols-outlined text-on-surface text-lg">explore</span>
+<span class="text-[8px] font-bold typewriter">21.028° N, 105.834° E</span>
+</div>
+</div>
+<!-- Player Currency/Resources -->
+<div class="flex flex-col gap-2 bg-surface-bright pixel-border p-2 w-56 shadow-md">
+<div class="flex justify-between items-center text-xs font-bold uppercase tracking-tighter">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary">payments</span> Quỹ Kháng Chiến</span>
+<span class="text-primary">150</span>
+</div>
+<div class="h-2 bg-on-surface/10 border border-on-surface/20">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- Quest Log & Interaction (Bottom Right) -->
+<div class="flex flex-col gap-4 items-end pointer-events-auto">
+<div class="w-80 bg-surface-bright pixel-border p-4 flex flex-col gap-2 shadow-[6px_6px_0px_0px_rgba(27,28,28,1)] border-primary/20">
+<div class="flex items-center justify-between border-b-2 border-primary/30 pb-1 mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-headline-md text-xs uppercase tracking-widest text-primary">BÁO CÁO NHIỆM VỤ</span>
+</div>
+<span class="text-[8px] typewriter text-on-surface/40">SỐ: 19-08/45</span>
+</div>
+<div class="typewriter space-y-2">
+<p class="text-body-lg font-bold text-on-surface underline decoration-primary/40">Tìm gặp Cán bộ Việt Minh</p>
+<p class="text-[13px] text-on-surface-variant leading-relaxed">Đến làng Vạn Phúc để nhận chỉ thị mới từ đồng chí Liên lạc. Quân Nhật đang siết chặt kiểm soát các ngả đường vào nội đô.</p>
+</div>
+<div class="mt-2 flex items-center gap-2 text-primary bg-primary/5 p-1">
+<div class="w-2 h-2 bg-primary rotate-45"></div>
+<span class="text-[10px] font-bold uppercase italic">Mục tiêu: Di chuyển đến làng Vạn Phúc (45m)</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="bg-primary hover:bg-primary/90 text-secondary-container px-8 py-4 pixel-border font-headline-md text-headline-md uppercase flex items-center gap-3 transition-all active:translate-x-1 active:translate-y-1 active:shadow-none shadow-[4px_4px_0px_0px_#1b1c1c]">
+<span class="material-symbols-outlined">chat_bubble</span>
+                    TƯƠNG TÁC (E)
+                </button>
+</div>
+</div>
+<!-- Dialogue Box -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl z-50" id="dialogue-box">
+<div class="bg-surface-bright pixel-border p-6 relative shadow-[8px_8px_0px_0px_rgba(27,28,28,1)]">
+<div class="absolute -top-6 left-6 bg-primary text-on-primary px-4 py-1 pixel-border-thin font-bold uppercase tracking-wider">Cán bộ Việt Minh</div>
+<div class="typewriter text-lg text-on-surface leading-relaxed pr-8" id="dialogue-text">
+                    "Chào đồng chí. Tình hình đang rất khẩn trương. Quân Nhật đang tăng cường kiểm soát khu phố cổ. Chúng ta cần chuyển mật thư này tới trạm liên lạc trước bình minh."
+                </div>
+<div class="absolute bottom-4 right-4 flex items-center gap-2 animate-pulse text-primary font-bold">
+<span class="text-xs uppercase tracking-tighter">Tiếp tục [Space]</span>
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Identity -->
+<footer class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-highest/90 border-t-2 border-outline pointer-events-none">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-lg py-1 w-full">
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">© 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.</p>
+<div class="flex gap-4 pointer-events-auto">
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary" href="#">ĐIỀU KHOẢN</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary" href="#">LỊCH SỬ</a>
+<a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary" href="#">LIÊN HỆ</a>
+</div>
+</div>
+</footer>
+<script>
+        const actionBtn = document.querySelector('button.bg-primary');
+        const dialogueBox = document.getElementById('dialogue-box');
+        
+        actionBtn.addEventListener('click', () => {
+            dialogueBox.classList.toggle('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'e' || e.key === 'E') {
+                dialogueBox.classList.toggle('hidden');
+            }
+            if (e.key === ' ' && !dialogueBox.classList.contains('hidden')) {
+                console.log('Next dialogue step...');
+            }
+        });
+
+        // Movement simulation (parallax)
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            const map = document.getElementById('world-map');
+            map.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

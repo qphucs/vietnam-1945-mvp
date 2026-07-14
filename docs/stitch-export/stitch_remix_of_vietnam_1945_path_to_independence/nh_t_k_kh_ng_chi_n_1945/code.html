@@ -1,0 +1,353 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VIỆT MINH: 1945 - Nhật Ký Chiến Sĩ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Be+Vietnam+Pro:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#e9c400",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdad6",
+                        "background": "#fbf9f8",
+                        "surface": "#fbf9f8",
+                        "on-primary-fixed": "#410003",
+                        "secondary-container": "#fcd400",
+                        "secondary": "#705d00",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-surface": "#303030",
+                        "on-secondary-container": "#6e5c00",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#584324",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed": "#221b00",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb4ac",
+                        "primary": "#8f000d",
+                        "outline": "#8e706d",
+                        "on-background": "#1b1c1c",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary": "#564122",
+                        "surface-bright": "#fbf9f8",
+                        "on-surface-variant": "#5a403e",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e1c299",
+                        "on-tertiary-fixed": "#281801",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#92030f",
+                        "surface-container": "#f0eded",
+                        "primary-container": "#b22222",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#b52424",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e2beba",
+                        "tertiary-container": "#6f5837",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#feddb3",
+                        "secondary-fixed": "#ffe16d",
+                        "on-primary-container": "#ffc8c2",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#f0d0a6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "pixel-unit": "4px",
+                        "margin-lg": "48px",
+                        "margin-sm": "8px",
+                        "margin-md": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-caps": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "document-text": ["Courier Prime"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1rem", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "document-text": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .paper-texture {
+            background-color: #fbf9f8;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(0,0,0,0.05) 1px, transparent 0);
+            background-size: 4px 4px;
+            position: relative;
+        }
+        
+        .paper-texture::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .notebook-spine {
+            background: linear-gradient(to right, #1b1c1c 0%, #303030 50%, #1b1c1c 100%);
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        .pixel-border {
+            box-shadow: 
+                0 -4px 0 0 #1b1c1c,
+                0 4px 0 0 #1b1c1c,
+                -4px 0 0 0 #1b1c1c,
+                4px 0 0 0 #1b1c1c;
+        }
+
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(27,28,28,1);
+        }
+
+        .handwritten {
+            font-family: 'Courier Prime', monospace;
+            letter-spacing: -0.02em;
+        }
+
+        .diary-page-curl {
+            background: linear-gradient(135deg, transparent 95%, rgba(0,0,0,0.1) 100%);
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .typewriter-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            display: inline-block;
+            animation: typewriter 2s steps(40, end);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col h-full w-64 bg-surface border-r-4 border-on-surface shadow-[4px_0px_0px_0px_rgba(27,28,28,1)] z-20 shrink-0">
+<!-- Header -->
+<div class="p-gutter flex flex-col gap-2">
+<div class="w-16 h-16 border-4 border-on-surface bg-surface-variant overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A 2D pixel art portrait of a young Vietnamese revolutionary soldier wearing a green pith helmet with a golden star and a simple brown peasant uniform. The lighting is soft and warm, reminiscent of a historical Vietnamese documentary photograph. The style is classic pixel art with a limited heritage color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX6-xrVuBgb3zAVa12G5fQn4pPEyEvuyMosP9tOHl7yRQ_VqoDUCj_JNVJkzxLIDZim9PHPQzritcF7kwD1hUfeUYIAdIvEoGxzGptdp_S81iHvUCUPFhBysNIpBro0uhbbGkEF1I29ZyaPwodEFsjbD1713RPZtE9Ohe4OGX2g6ZWPmygiPXPne7YGKZ806BtRUqM4sCVsZzAcKXzuZf2OGc-aQWGyj7WKUYh-iaZgaqgQv9swPH4RmwcTTD2I3SIzVcpEAHpcZUD">
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary uppercase">CHIẾN SĨ CAO BẰNG</h2>
+<p class="font-body-sm text-body-sm opacity-70">Cấp độ: Đội viên</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col p-gutter gap-2 overflow-y-auto">
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary">assignment</span>
+<span class="font-label-caps text-label-caps uppercase">Nhiệm Vụ</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary">backpack</span>
+<span class="font-label-caps text-label-caps uppercase">Hành Trang</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform group" href="#">
+<span class="material-symbols-outlined text-primary">groups</span>
+<span class="font-label-caps text-label-caps uppercase">Đồng Đội</span>
+</a>
+<!-- Active Tab: Nhật Ký -->
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-2 border-on-surface hover:translate-x-1 transition-transform group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-caps text-label-caps uppercase font-bold">Nhật Ký</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="p-gutter flex flex-col gap-4">
+<button class="bg-primary text-on-primary font-label-caps text-label-caps p-3 border-2 border-on-surface hard-shadow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all uppercase">
+                BẢN ĐỒ CHIẾN KHU
+            </button>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps uppercase">Đăng Xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas (The Notebook) -->
+<main class="flex-1 overflow-auto p-margin-lg bg-surface-dim relative">
+<!-- Notebook Layout Container -->
+<div class="max-w-6xl mx-auto flex h-full min-h-[800px] pixel-border bg-[#dcd9d9] relative diary-page-curl">
+<!-- Left Page -->
+<div class="flex-1 paper-texture border-r-2 border-outline-variant p-margin-md relative overflow-hidden">
+<!-- Page Number -->
+<div class="absolute bottom-4 left-8 font-document-text text-on-surface-variant opacity-50">Trang 42</div>
+<!-- Header -->
+<header class="mb-gutter border-b-2 border-outline-variant pb-4">
+<h1 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter typewriter-effect">
+                        NHẬT KÝ KHÁNG CHIẾN
+                    </h1>
+<p class="font-body-sm text-on-surface-variant italic handwritten">"Vì Tổ quốc quyết sinh..."</p>
+</header>
+<!-- Entries List -->
+<div class="space-y-8 h-[calc(100%-120px)] overflow-y-auto pr-2 custom-scrollbar">
+<!-- Entry 1 -->
+<article class="relative group">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<time class="font-label-caps text-label-caps text-primary font-bold">19/08/1945</time>
+<span class="h-[1px] flex-1 bg-outline-variant opacity-30"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 handwritten">Hà Nội vùng lên!</h3>
+<div class="font-document-text text-on-surface-variant leading-relaxed">
+                            Sáng nay, quảng trường Nhà hát Lớn như một biển cờ đỏ sao vàng. Tiếng hô vang dậy cả bầu trời. Chúng tôi cùng anh em tự vệ chiếm Bắc Bộ Phủ. Một ngày lịch sử không thể nào quên. Độc lập đã ở rất gần rồi!
+                        </div>
+<!-- Marginalia Sketch -->
+<div class="absolute -right-4 top-10 w-24 h-24 opacity-40 grayscale group-hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-contain" data-alt="A detailed 2D pixel art sketch of the Hanoi Opera House in a charcoal-on-paper style. The drawing is minimal, capturing the iconic architecture with thick black lines. It appears as if hand-drawn in the margins of a diary using a fountain pen. Historical 1945 Vietnamese aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6bjzufWFP9X-RrF85gqtNolRu3mvVQzW4JJU3vOuSiiTlSzu2_-_IsJ6QNG6jA0hfWgOKMp9e_tptdCw1ppyP3Q-qQ_rZHeKDrojWxyyTxfHES34YAoV7uXMUV5IC43OZiWbZKnIdvYcNELE6jDeG2l0f9sIdEfgDdfaDG0dOPlXqxUJ8gLwAjAQJYXU9M2auGGqKaNAdn4s8BlA8CbA6EoFMdgfsSmGOQHJMy6y-S9KMMYNLfceCZmlAzOfqGM4s3flLdh_eZ1TV">
+</div>
+</article>
+<!-- Entry 2 -->
+<article class="relative group">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<time class="font-label-caps text-label-caps text-primary font-bold">02/09/1945</time>
+<span class="h-[1px] flex-1 bg-outline-variant opacity-30"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 handwritten">Lễ Độc Lập</h3>
+<div class="font-document-text text-on-surface-variant leading-relaxed">
+                            Tại quảng trường Ba Đình, Bác Hồ đọc Tuyên ngôn Độc lập. Giọng nói của Người ấm áp và truyền cảm đến lạ kỳ. "Hỡi đồng bào cả nước...". Tôi đứng trong hàng ngũ, mắt rưng rưng lệ. Nước Việt Nam Dân chủ Cộng hòa đã ra đời.
+                        </div>
+</article>
+<!-- Entry 3 -->
+<article class="relative group">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+<time class="font-label-caps text-label-caps text-primary font-bold">15/09/1945</time>
+<span class="h-[1px] flex-1 bg-outline-variant opacity-30"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 handwritten">Lên đường vào Nam</h3>
+<div class="font-document-text text-on-surface-variant leading-relaxed">
+                            Nhận lệnh hành quân hỗ trợ đồng bào Nam Bộ kháng chiến. Đêm nay chia tay Hà Nội, lòng nặng trĩu nhưng quyết tâm cao độ. Hẹn ngày chiến thắng quay trở lại thủ đô thân yêu.
+                        </div>
+<!-- Marginalia Sketch -->
+<div class="absolute -left-6 top-8 w-20 h-20 opacity-30 rotate-[-12deg]">
+<img class="w-full h-full object-contain" data-alt="A pixel art sketch of a traditional conical hat (non la) and a bamboo walking stick leaning against a military pack. Drawn in a rough, hand-sketched style with sepia tones on aged yellowed paper background. Low-fidelity aesthetic matching a 1940s field notebook." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAguHL6dU1UCsuf0ROR1B9ZBoDLHWkJZFlyzqVH3IU_MwqVDaT8m47rcw8sD7InF1Yt7BI1JspLjYdQbQ07UWyBRydDwMlEeMdfZJEvIxM4K-WW-zncrfmpIe4RrcCy-LXs7f23j8nNDJybLFvjI-mXTsvMc5KBPa-EbZ3oJuckbdZz9VseMGUcCuBFra0C4mWGpGhicyP0KL9lnPbtWhDvk1Zaxw1sE_7aOmgQ9bzGOkSfbxrgGnS5cwzo84a-bhPeTGztBCfH-_7P">
+</div>
+</article>
+</div>
+</div>
+<!-- Notebook Spine -->
+<div class="w-12 notebook-spine z-10 flex flex-col items-center justify-around py-12">
+<div class="w-1 h-32 bg-on-surface opacity-30 rounded-full"></div>
+<div class="w-1 h-32 bg-on-surface opacity-30 rounded-full"></div>
+<div class="w-1 h-32 bg-on-surface opacity-30 rounded-full"></div>
+</div>
+<!-- Right Page -->
+<div class="flex-1 paper-texture p-margin-md relative overflow-hidden hidden lg:block">
+<!-- Page Number -->
+<div class="absolute bottom-4 right-8 font-document-text text-on-surface-variant opacity-50">Trang 43</div>
+<!-- Scrapbook Elements -->
+<div class="space-y-gutter">
+<!-- Photo Inset -->
+<div class="relative bg-white p-2 pb-8 border-2 border-outline-variant rotate-[3deg] hard-shadow w-2/3 mx-auto mt-4">
+<img class="w-full h-48 object-cover grayscale brightness-90" data-alt="A black and white pixel art photograph of a group of Viet Minh soldiers sitting around a campfire in the mountains of Viet Bac. They are laughing and cleaning their rifles. The image is grainy and has a sepia filter applied, framed like a physical old photo taped into a book." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxeScfQsul_sodN_AZsiS0hgAz0JxpQJCmdaMDqoeB5GcrITtSvJJofDn9Zi2mSfYn7VagcTNPokTPYXGVnyI7pZTgw0kGGv7IobV6An7kMbcFwjiJz4ON8UaxnNko9AG3OIVou9SAYye5nLR-vDbqfFw9qjp853mvIZZ7yHXz6JcQId8YykdHoUVS5Ffe0VqaLzIv1ziQVKfhjlNyBPXfXnPi5_nCHd-aq80cYTTtixEbnvyOnIFKv0E-hY55Ngtz2mX-VS62Wrln">
+<p class="absolute bottom-1 left-2 font-document-text text-[10px] text-on-surface-variant italic">Kỷ niệm Việt Bắc, 1945</p>
+</div>
+<!-- Additional Details -->
+<div class="mt-12 space-y-4">
+<h4 class="font-label-caps text-label-caps text-on-surface border-b-2 border-on-surface w-fit mb-2">NHÂN VẬT GẶP GỠ</h4>
+<ul class="font-document-text text-on-surface-variant text-sm space-y-2">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs">person</span>
+<span>Đồng chí Trần Văn Nam (Tiểu đội trưởng)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs">person</span>
+<span>Mẹ Thứ (Cơ sở cách mạng tại Hà Nội)</span>
+</li>
+</ul>
+</div>
+<div class="mt-8">
+<h4 class="font-label-caps text-label-caps text-on-surface border-b-2 border-on-surface w-fit mb-2">ĐỒ VẬT THU THẬP</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="border-2 border-dashed border-outline p-2 flex flex-col items-center justify-center bg-surface-container opacity-60">
+<span class="material-symbols-outlined text-2xl mb-1">map</span>
+<span class="font-label-caps text-[10px]">SƠ ĐỒ HÀ NỘI</span>
+</div>
+<div class="border-2 border-on-surface p-2 flex flex-col items-center justify-center bg-secondary-container">
+<span class="material-symbols-outlined text-2xl mb-1 text-on-secondary-container">military_tech</span>
+<span class="font-label-caps text-[10px] text-on-secondary-container">HUY HIỆU SAO VÀNG</span>
+</div>
+</div>
+</div>
+<!-- Handwritten note at bottom -->
+<div class="mt-auto pt-12">
+<p class="font-document-text text-primary text-lg handwritten rotate-[-2deg]">
+                            Cần chuẩn bị kỹ cho chiến dịch sắp tới. Tinh thần thép, ý chí vàng!
+                        </p>
+</div>
+</div>
+<!-- Dried Leaf Sketch -->
+<div class="absolute bottom-8 right-4 w-16 h-16 opacity-20">
+<img class="w-full h-full object-contain" data-alt="A simple pixel art sketch of a dried autumn leaf, symbolizing the changing of seasons and the passage of time in the resistance. Earthy brown and orange tones, rendered with minimal detail on aged paper." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZe89--zflRQPhBTca4pof-U7Y__b2SZ8GxMs0i1JGsE5wq1IQ_dg__DAkrmpMijekcTxSY1tGgzSpCnfO4fERA0k-fQAw2MeL7S_woUYGmjOU9bc0DCprNgxOc8AC92uMLIjc7x2RTEgD7lMQb3dMdi9h3fqE5pujMq890JqVkBDfcpsd7PDpFUPHWPLqD717hvP886H8VHDrp3KxekNd2LQt46sXlJ3dxINEpCYnzB3sWFTyPD3QmtP_nOmQR6L_qyz2nEqqvTAl">
+</div>
+</div>
+</div>
+<!-- Footer (Shared Component simplified for document view) -->
+<footer class="mt-margin-md flex flex-col md:flex-row justify-between items-center px-margin-lg py-margin-sm w-full bg-surface-container-highest border-t-2 border-outline z-10">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">© 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.</span>
+<div class="flex gap-4">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Lịch sử</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Liên hệ</a>
+</div>
+</footer>
+</main>
+<!-- Interactive FAB (Contextual for Diary) -->
+<button class="fixed bottom-margin-lg right-margin-lg w-16 h-16 bg-primary text-on-primary rounded-none border-4 border-on-surface hard-shadow flex items-center justify-center hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all z-30" id="add-entry-btn">
+<span class="material-symbols-outlined text-4xl">edit</span>
+</button>
+<script>
+        // Micro-interaction: Paper flip sound or simple animation placeholder
+        const fab = document.getElementById('add-entry-btn');
+        fab.addEventListener('click', () => {
+            alert('Chức năng "Viết Nhật Ký" sẽ được mở khóa sau khi hoàn thành nhiệm vụ tiếp theo!');
+        });
+
+        // Add subtle hover effect to entries
+        const entries = document.querySelectorAll('article');
+        entries.forEach(entry => {
+            entry.addEventListener('mouseenter', () => {
+                entry.style.transform = 'translateX(8px)';
+                entry.style.transition = 'transform 0.2s ease-out';
+            });
+            entry.addEventListener('mouseleave', () => {
+                entry.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

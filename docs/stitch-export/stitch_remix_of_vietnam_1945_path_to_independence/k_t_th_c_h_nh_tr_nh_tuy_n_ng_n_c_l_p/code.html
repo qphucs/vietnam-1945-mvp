@@ -1,0 +1,236 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&amp;family=Be+Vietnam+Pro:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e4e2e1",
+                    "on-primary-fixed-variant": "#92030f",
+                    "on-tertiary-container": "#f0d0a6",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#e9c400",
+                    "surface-container-high": "#eae8e7",
+                    "on-surface": "#1b1c1c",
+                    "outline": "#8e706d",
+                    "on-background": "#1b1c1c",
+                    "surface-bright": "#fbf9f8",
+                    "inverse-primary": "#ffb4ac",
+                    "inverse-on-surface": "#f3f0f0",
+                    "secondary-fixed": "#ffe16d",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#ffb4ac",
+                    "tertiary": "#564122",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface": "#fbf9f8",
+                    "tertiary-container": "#6f5837",
+                    "primary-fixed": "#ffdad6",
+                    "tertiary-fixed": "#feddb3",
+                    "on-tertiary-fixed-variant": "#584324",
+                    "on-primary-fixed": "#410003",
+                    "secondary-container": "#fcd400",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary-container": "#6e5c00",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#8f000d",
+                    "on-surface-variant": "#5a403e",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "background": "#fbf9f8",
+                    "surface-tint": "#b52424",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#303030",
+                    "primary-container": "#b22222",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed": "#281801",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e2beba",
+                    "on-secondary-fixed": "#221b00",
+                    "on-primary-container": "#ffc8c2",
+                    "tertiary-fixed-dim": "#e1c299",
+                    "secondary": "#705d00",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-md": "24px",
+                    "margin-lg": "48px",
+                    "margin-sm": "8px",
+                    "pixel-unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "document-text": ["Courier Prime"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-caps": ["Be Vietnam Pro"],
+                    "headline-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "document-text": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1rem", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .pixel-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(27,28,28,1);
+        }
+        
+        .active-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(27,28,28,1);
+        }
+
+        .paper-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/handmade-paper.png");
+            background-repeat: repeat;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .typewriter-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typewriter 3s steps(40, end);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-lg paper-texture">
+<div class="grain-overlay"></div>
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-surface-container dark:bg-surface-container-high border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(27,28,28,1)] flex justify-between items-center w-full px-margin-lg py-gutter max-w-full">
+<div class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed uppercase tracking-tighter">
+            VIỆT MINH: 1945
+        </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium font-body-lg text-body-lg hover:bg-primary hover:text-on-primary transition-colors duration-100 px-4 py-1" href="#">CHIẾN DỊCH</a>
+<a class="text-on-surface-variant font-medium font-body-lg text-body-lg hover:bg-primary hover:text-on-primary transition-colors duration-100 px-4 py-1" href="#">BẢN ĐỒ</a>
+<a class="text-on-surface-variant font-medium font-body-lg text-body-lg hover:bg-primary hover:text-on-primary transition-colors duration-100 px-4 py-1" href="#">NHÂN VẬT</a>
+<a class="text-primary font-bold border-b-2 border-primary font-body-lg text-body-lg px-4 py-1" href="#">LỊCH SỬ</a>
+</nav>
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-primary hover:text-on-primary p-2 transition-colors">settings</button>
+<button class="material-symbols-outlined text-primary hover:bg-primary hover:text-on-primary p-2 transition-colors">help</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-margin-lg px-margin-md max-w-7xl mx-auto w-full">
+<!-- Main Victory Content -->
+<section class="w-full space-y-gutter flex flex-col items-center">
+<!-- Hero Illustration Container -->
+<div class="relative w-full max-w-5xl border-4 border-on-surface pixel-shadow bg-black overflow-hidden group">
+<img alt="Pixel art illustration of President Ho Chi Minh reading the Declaration of Independence at Ba Dinh Square in 1945. He stands behind a decorated podium with microphones, wearing his signature khaki suit. Below him is a massive, cheering crowd holding red flags with yellow stars and banners that say 'Independence or Death'. The background features a bright blue sky with a pixelated sun and clouds, creating a triumphant and historic atmosphere in a vibrant 2D game aesthetic." class="w-full h-auto block opacity-95 group-hover:scale-[1.01] transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKTD-CjP4JMobcNoGCUG8icez8PyHr0vD5i5UdNv6uDhPp545pfuPZL-Hb-yedANIGnoCI7Fug-NyVz6W6F4KNkwYthUr2wM1RkR53NZBWtufj1k_GxqSm3SGfLYCiGGNnxchQ9m5S5zRMB85XGt8eBVLmxD4jB-1CURS4Xrq2Tuuib88gQSBOpUhwxiW7DNt4CB38KIT-hnVYE9OVUKqGpAtjBdHFkFDeM8zjMZLPBWiTTMRU8cKM9JQql2HOjFU4r0uRnBeiVcBU">
+<div class="absolute inset-0 border-[2px] border-secondary-container pointer-events-none opacity-30"></div>
+</div>
+<!-- Descriptive Title Banner -->
+<div class="w-full max-w-5xl text-center py-gutter bg-primary border-x-4 border-b-4 border-on-surface pixel-shadow">
+<h1 class="font-headline-lg text-headline-lg text-secondary-container uppercase tracking-widest px-4">
+                    TUYÊN NGÔN ĐỘC LẬP - 02.09.1945
+                </h1>
+</div>
+<!-- Historical Quote Block -->
+<div class="w-full max-w-3xl mt-margin-md relative">
+<div class="absolute -left-8 -top-4 text-6xl text-primary opacity-20 font-serif">“</div>
+<div class="bg-surface-container-low border-2 border-outline p-gutter italic text-center pixel-shadow">
+<p class="font-document-text text-document-text text-on-surface-variant leading-relaxed">
+                        "Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy."
+                    </p>
+</div>
+<div class="absolute -right-4 -bottom-4 text-6xl text-primary opacity-20 font-serif">”</div>
+</div>
+<!-- Status Badges -->
+<div class="flex flex-wrap justify-center gap-4 py-8">
+<div class="flex items-center gap-2 bg-primary px-4 py-2 border-2 border-on-surface pixel-shadow">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-label-caps text-on-primary">CHIẾN THẮNG LỊCH SỬ</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-highest px-4 py-2 border-2 border-on-surface pixel-shadow">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+<span class="font-label-caps text-label-caps text-on-surface">CÁCH MẠNG THÀNH CÔNG</span>
+</div>
+</div>
+<!-- Action Buttons Container -->
+<div class="flex flex-col md:flex-row gap-gutter mt-margin-md w-full max-w-xl">
+<button class="flex-1 bg-primary text-secondary-container font-headline-md text-headline-md font-bold uppercase py-4 px-8 border-4 border-on-surface pixel-shadow active-press transition-all hover:bg-on-primary-fixed-variant">
+                    KẾT THÚC HÀNH TRÌNH
+                </button>
+<button class="flex-1 bg-surface text-on-surface font-headline-md text-headline-md font-bold uppercase py-4 px-8 border-4 border-on-surface pixel-shadow active-press transition-all hover:bg-surface-variant">
+                    XEM LẠI NHẬT KÝ
+                </button>
+</div>
+</section>
+</main>
+<!-- Historical Timeline Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-low border-t-2 border-outline mt-margin-lg">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-lg py-margin-sm w-full gap-4">
+<div class="flex gap-margin-md">
+<a class="text-on-surface-variant hover:text-primary font-label-caps text-label-caps transition-colors" href="#">ĐIỀU KHOẢN</a>
+<a class="text-on-surface-variant hover:text-primary font-label-caps text-label-caps transition-colors" href="#">LỊCH SỬ</a>
+<a class="text-on-surface-variant hover:text-primary font-label-caps text-label-caps transition-colors" href="#">LIÊN HỆ</a>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant text-center md:text-right">
+                © 1945-2024 CÁCH MẠNG THÁNG TÁM. TỰ DO - ĐỘC LẬP - HẠNH PHÚC.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for the buttons to simulate physical press
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = "translate(2px, 2px)";
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = "translate(0, 0)";
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = "translate(0, 0)";
+            });
+        });
+
+        // Simple Fade-in effect for the main container on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            main.style.opacity = 0;
+            main.style.transition = "opacity 1.5s ease-in-out";
+            setTimeout(() => {
+                main.style.opacity = 1;
+            }, 100);
+        });
+    </script>
+</body></html>
