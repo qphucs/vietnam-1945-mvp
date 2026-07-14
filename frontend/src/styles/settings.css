@@ -1,0 +1,152 @@
+.settings-page {
+  display: flex;
+  justify-content: center;
+}
+
+.settings-layout-upgrade {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.settings-main {
+  position: relative;
+  overflow: hidden;
+}
+
+.settings-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(252, 212, 0, 0.24),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(143, 0, 13, 0.15),
+      transparent 36%
+    );
+  pointer-events: none;
+}
+
+.settings-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.settings-title {
+  margin: 18px 0;
+  color: #8f000d;
+  font-size: clamp(36px, 5vw, 66px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.settings-main p {
+  color: #5a403e;
+  line-height: 1.7;
+}
+
+.settings-list-upgrade {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: #fffaf0;
+  padding: 16px;
+  box-shadow: 4px 4px 0 #1b1c1c;
+}
+
+.setting-row strong {
+  display: block;
+  color: #8f000d;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.setting-row p {
+  margin: 0;
+  color: #5a403e;
+}
+
+.setting-row span {
+  display: inline-flex;
+  min-width: 76px;
+  justify-content: center;
+  background: #fcd400;
+  border: 3px solid #1b1c1c;
+  box-shadow: 3px 3px 0 #1b1c1c;
+  padding: 8px 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.settings-side-upgrade {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card {
+  text-align: center;
+}
+
+.settings-status-emblem {
+  width: 132px;
+  height: 132px;
+  margin: 24px auto 18px;
+  display: grid;
+  place-items: center;
+  background: #fff3c4;
+  box-shadow: 6px 6px 0 #1b1c1c;
+  font-size: 64px;
+}
+
+.settings-card h2 {
+  color: #8f000d;
+  text-transform: uppercase;
+}
+
+.settings-card p {
+  color: #5a403e;
+  line-height: 1.6;
+}
+
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.settings-actions .stitch-btn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .settings-layout-upgrade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .setting-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
