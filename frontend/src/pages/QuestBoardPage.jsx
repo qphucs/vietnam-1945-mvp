@@ -1,121 +1,99 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { historicalEvents, quests } from "../data/mockData";
+import { getQuests, getQuestsByEventId } from "../services/questService";
 
 function QuestBoardPage() {
   const { eventId } = useParams();
-  const currentEventId = Number(eventId);
 
-  const event = historicalEvents.find((item) => item.id === currentEventId);
-  const relatedQuests = currentEventId
-    ? quests.filter((quest) => quest.eventId === currentEventId)
-    : quests;
+  const [quests, setQuests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const totalReward = relatedQuests.reduce(
-    (sum, quest) => sum + quest.rewardPoint,
-    0,
-  );
+  useEffect(() => {
+    async function fetchQuests() {
+      try {
+        const data = eventId
+          ? await getQuestsByEventId(eventId)
+          : await getQuests();
+
+        setQuests(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchQuests();
+  }, [eventId]);
 
   return (
-    <main className="page quest-page paper-panel">
-      <section className="quest-layout">
-        <div className="quest-main stitch-card">
-          <span className="stitch-label">Quest Board</span>
+    <main className="page quest-board-page paper-panel">
+      <section className="quest-board-wrapper">
+        <div className="section-header stitch-card">
+          <span className="stitch-label">Bảng nhiệm vụ</span>
 
-          <h1 className="stitch-title">Bảng nhiệm vụ lịch sử</h1>
+          <h1 className="stitch-title">
+            {eventId
+              ? `Nhiệm vụ cho sự kiện #${eventId}`
+              : "Tất cả nhiệm vụ học tập"}
+          </h1>
 
-          {event ? (
-            <p>
-              <strong>Sự kiện:</strong> {event.title} — {event.date}
-            </p>
-          ) : (
-            <p>Danh sách toàn bộ nhiệm vụ trong hành trình.</p>
-          )}
-
-          <div className="quest-summary">
-            <div>
-              <strong>{relatedQuests.length}</strong>
-              <span>Nhiệm vụ</span>
-            </div>
-
-            <div>
-              <strong>{totalReward}</strong>
-              <span>Điểm thưởng</span>
-            </div>
-
-            <div>
-              <strong>Demo</strong>
-              <span>Trạng thái</span>
-            </div>
-          </div>
-
-          <div className="quest-list">
-            {relatedQuests.length > 0 ? (
-              relatedQuests.map((quest, index) => {
-                const isLocked = quest.status === "locked";
-
-                return (
-                  <article
-                    key={quest.id}
-                    className={`quest-card pixel-border ${
-                      isLocked ? "locked" : ""
-                    }`}
-                  >
-                    <div className="quest-number">#{index + 1}</div>
-
-                    <div className="quest-content">
-                      <h3>📜 {quest.title}</h3>
-                      <p>{quest.description}</p>
-
-                      <div className="quest-meta">
-                        <span>+{quest.rewardPoint} điểm</span>
-                        <span>{isLocked ? "Chưa mở khóa" : "Có thể làm"}</span>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })
-            ) : (
-              <p>Chưa có nhiệm vụ cho sự kiện này.</p>
-            )}
-          </div>
-
-          <div className="actions">
-            <Link className="stitch-btn" to="/progress">
-              Hoàn thành nhiệm vụ demo
-            </Link>
-
-            {event && (
-              <Link className="stitch-btn secondary" to={`/map/${event.id}`}>
-                Quay lại bản đồ
-              </Link>
-            )}
-
-            <Link className="stitch-btn secondary" to="/timeline">
-              Timeline
-            </Link>
-          </div>
+          <p>
+            Danh sách nhiệm vụ hiện được lấy từ backend Spring Boot thông qua
+            API Quest.
+          </p>
         </div>
 
-        <aside className="quest-side stitch-card">
-          <span className="stitch-label">Hướng dẫn</span>
-
-          <h3>Cách hoàn thành</h3>
-
-          <ol className="document-text">
-            <li>Đọc thông tin sự kiện.</li>
-            <li>Gặp NPC liên quan trên bản đồ.</li>
-            <li>Đặt câu hỏi hoặc đọc tư liệu.</li>
-            <li>Bấm hoàn thành nhiệm vụ demo.</li>
-          </ol>
-
-          <div className="event-warning pixel-border">
-            <strong>Lưu ý MVP:</strong>
-            <p>
-              Hiện tại tiến trình đang dùng dữ liệu mẫu. Sau này backend sẽ lưu
-              trạng thái hoàn thành thật theo tài khoản người dùng.
-            </p>
+        {loading && (
+          <div className="stitch-card">
+            <p>Đang tải nhiệm vụ...</p>
           </div>
-        </aside>
+        )}
+
+        {error && (
+          <div className="stitch-card">
+            <h3>Lỗi tải nhiệm vụ</h3>
+            <p>{error}</p>
+            <p>Hãy kiểm tra backend có đang chạy ở port 8080 không.</p>
+          </div>
+        )}
+
+        {!loading && !error && (
+          <div className="quest-list">
+            {quests.length > 0 ? (
+              quests.map((quest) => (
+                <article key={quest.id} className="quest-card stitch-card">
+                  <div>
+                    <span className="stitch-label">{quest.status}</span>
+                    <h3>📜 {quest.title}</h3>
+                    <p>{quest.description}</p>
+                  </div>
+
+                  <div className="quest-reward pixel-border">
+                    +{quest.rewardPoint} điểm
+                  </div>
+                </article>
+              ))
+            ) : (
+              <div className="stitch-card">
+                <p>Chưa có nhiệm vụ cho sự kiện này.</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="actions">
+          {eventId && (
+            <Link className="stitch-btn secondary" to={`/events/${eventId}`}>
+              Quay lại sự kiện
+            </Link>
+          )}
+
+          <Link className="stitch-btn secondary" to="/timeline">
+            Quay lại timeline
+          </Link>
+        </div>
       </section>
     </main>
   );

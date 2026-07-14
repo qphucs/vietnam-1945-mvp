@@ -1,24 +1,32 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { npcs, quests } from "../data/mockData";
 import { getEventById } from "../services/eventService";
+import { getNpcsByEventId } from "../services/npcService";
+import { getQuestsByEventId } from "../services/questService";
 
 function EventDetailPage() {
   const { id } = useParams();
   const eventId = Number(id);
 
   const [event, setEvent] = useState(null);
+  const [relatedNpcs, setRelatedNpcs] = useState([]);
+  const [relatedQuests, setRelatedQuests] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const relatedNpcs = npcs.filter((npc) => npc.eventId === eventId);
-  const relatedQuests = quests.filter((quest) => quest.eventId === eventId);
-
   useEffect(() => {
-    async function fetchEvent() {
+    async function fetchEventDetail() {
       try {
-        const data = await getEventById(eventId);
-        setEvent(data);
+        const [eventData, npcData, questData] = await Promise.all([
+          getEventById(eventId),
+          getNpcsByEventId(eventId),
+          getQuestsByEventId(eventId),
+        ]);
+
+        setEvent(eventData);
+        setRelatedNpcs(npcData);
+        setRelatedQuests(questData);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -26,7 +34,7 @@ function EventDetailPage() {
       }
     }
 
-    fetchEvent();
+    fetchEventDetail();
   }, [eventId]);
 
   if (loading) {
@@ -96,7 +104,7 @@ function EventDetailPage() {
 
         <aside className="event-side">
           <div className="stitch-card">
-            <span className="stitch-label">NPC liên quan</span>
+            <span className="stitch-label">NPC từ backend</span>
 
             <div className="side-list">
               {relatedNpcs.length > 0 ? (
@@ -120,7 +128,7 @@ function EventDetailPage() {
           </div>
 
           <div className="stitch-card">
-            <span className="stitch-label">Nhiệm vụ</span>
+            <span className="stitch-label">Nhiệm vụ từ backend</span>
 
             <div className="side-list">
               {relatedQuests.length > 0 ? (
@@ -134,6 +142,12 @@ function EventDetailPage() {
               ) : (
                 <p>Chưa có nhiệm vụ cho sự kiện này.</p>
               )}
+            </div>
+
+            <div className="actions">
+              <Link className="stitch-btn secondary" to={`/quests/${event.id}`}>
+                Xem bảng nhiệm vụ
+              </Link>
             </div>
           </div>
         </aside>

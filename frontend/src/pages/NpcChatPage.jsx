@@ -1,169 +1,140 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { historicalEvents, npcs } from "../data/mockData";
+import { getNpcById } from "../services/npcService";
 
 function NpcChatPage() {
   const { npcId } = useParams();
-  const currentNpcId = Number(npcId);
 
-  const npc = npcs.find((item) => item.id === currentNpcId);
-  const event = npc
-    ? historicalEvents.find((item) => item.id === npc.eventId)
-    : null;
-
-  const [messages, setMessages] = useState([
-    {
-      sender: "npc",
-      content:
-        "Chào em. Hãy hỏi ta về bối cảnh, nhân vật hoặc ý nghĩa của sự kiện lịch sử này.",
-    },
-  ]);
-
+  const [npc, setNpc] = useState(null);
+  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
 
-  const handleSendMessage = () => {
-    if (!input.trim()) return;
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchNpc() {
+      try {
+        const data = await getNpcById(npcId);
+        setNpc(data);
+        setMessages([
+          {
+            id: 1,
+            sender: "npc",
+            text: data.introduction,
+          },
+        ]);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchNpc();
+  }, [npcId]);
+
+  function handleSendMessage(event) {
+    event.preventDefault();
+
+    if (!input.trim() || !npc) return;
 
     const userMessage = {
+      id: Date.now(),
       sender: "user",
-      content: input,
+      text: input,
     };
 
     const npcReply = {
+      id: Date.now() + 1,
       sender: "npc",
-      content:
-        "Đây là câu trả lời mẫu của MVP. Sau này phần này sẽ được kết nối Gemini API để NPC phản hồi thông minh hơn theo đúng dữ liệu lịch sử.",
+      text: `Đây là phản hồi demo của ${npc.name}. Ở giai đoạn sau, phần này sẽ được kết nối với Gemini API để NPC trả lời thông minh hơn.`,
     };
 
-    setMessages((prev) => [...prev, userMessage, npcReply]);
+    setMessages((prevMessages) => [...prevMessages, userMessage, npcReply]);
     setInput("");
-  };
+  }
 
-  const handleSuggestion = (text) => {
-    setInput(text);
-  };
-
-  if (!npc) {
+  if (loading) {
     return (
       <main className="page paper-panel">
         <section className="stitch-card">
-          <span className="stitch-label">Lỗi NPC</span>
-          <h1 className="stitch-title">Không tìm thấy NPC</h1>
+          <h1 className="stitch-title">Đang tải NPC...</h1>
+        </section>
+      </main>
+    );
+  }
 
-          <div className="actions">
-            <Link className="stitch-btn" to="/timeline">
-              Quay lại timeline
-            </Link>
-          </div>
+  if (error || !npc) {
+    return (
+      <main className="page paper-panel">
+        <section className="stitch-card">
+          <h1 className="stitch-title">Không tìm thấy NPC</h1>
+          <p>{error}</p>
+
+          <Link className="stitch-btn" to="/timeline">
+            Quay lại timeline
+          </Link>
         </section>
       </main>
     );
   }
 
   return (
-    <main className="page chat-page paper-panel">
+    <main className="page npc-chat-page paper-panel">
       <section className="chat-layout">
-        <aside className="chat-profile stitch-card">
-          <span className="stitch-label">NPC lịch sử</span>
+        <aside className="npc-profile stitch-card">
+          <div className="npc-large-avatar">{npc.avatar}</div>
 
-          <div className="chat-avatar pixel-border">{npc.avatar}</div>
+          <span className="stitch-label">NPC lịch sử</span>
 
           <h1 className="stitch-title">{npc.name}</h1>
 
-          <p>
-            <strong>Vai trò:</strong> {npc.role}
-          </p>
+          <p>{npc.role}</p>
 
-          {event && (
-            <p>
-              <strong>Sự kiện:</strong> {event.title}
-            </p>
-          )}
-
-          <p>{npc.description}</p>
-
-          <div className="actions vertical-actions">
-            {event && (
-              <Link className="stitch-btn secondary" to={`/map/${event.id}`}>
-                Quay lại bản đồ
-              </Link>
-            )}
-
-            <Link className="stitch-btn secondary" to="/timeline">
-              Timeline
+          <div className="actions">
+            <Link
+              className="stitch-btn secondary"
+              to={`/events/${npc.eventId}`}
+            >
+              Quay lại sự kiện
             </Link>
           </div>
         </aside>
 
-        <div className="chat-main stitch-card">
+        <section className="chat-panel stitch-card">
           <div className="chat-header">
-            <div>
-              <span className="stitch-label">AI Chat Demo</span>
-              <h2 className="stitch-title">Trò chuyện cùng {npc.name}</h2>
-            </div>
-
-            {event && (
-              <Link className="stitch-btn" to={`/quests/${event.id}`}>
-                Nhiệm vụ
-              </Link>
-            )}
+            <span className="stitch-label">AI Chat Demo</span>
+            <h2>Trò chuyện với {npc.name}</h2>
           </div>
 
-          <div className="suggestion-row">
-            <button
-              type="button"
-              onClick={() => handleSuggestion("Sự kiện này có ý nghĩa gì?")}
-            >
-              Sự kiện này có ý nghĩa gì?
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSuggestion("Ai là nhân vật quan trọng?")}
-            >
-              Ai là nhân vật quan trọng?
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSuggestion("Em cần hoàn thành nhiệm vụ gì?")}
-            >
-              Em cần làm gì?
-            </button>
-          </div>
-
-          <div className="chat-box">
-            {messages.map((message, index) => (
+          <div className="message-list">
+            {messages.map((message) => (
               <div
-                key={index}
-                className={`message-bubble ${
-                  message.sender === "npc" ? "npc-message" : "user-message"
-                }`}
+                key={message.id}
+                className={
+                  message.sender === "user"
+                    ? "message-bubble user-message"
+                    : "message-bubble npc-message"
+                }
               >
-                <strong>{message.sender === "npc" ? npc.name : "Bạn"}</strong>
-                <p>{message.content}</p>
+                {message.text}
               </div>
             ))}
           </div>
 
-          <div className="chat-input-row">
+          <form className="chat-input-row" onSubmit={handleSendMessage}>
             <input
-              type="text"
-              placeholder="Nhập câu hỏi về sự kiện lịch sử..."
               value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  handleSendMessage();
-                }
-              }}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="Nhập câu hỏi cho NPC..."
             />
 
-            <button className="stitch-btn" onClick={handleSendMessage}>
+            <button className="stitch-btn" type="submit">
               Gửi
             </button>
-          </div>
-        </div>
+          </form>
+        </section>
       </section>
     </main>
   );
