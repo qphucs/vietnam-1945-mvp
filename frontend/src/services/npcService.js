@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8080/api";
+import { API_BASE_URL } from "../config/apiConfig";
 
 export async function getNpcsByEventId(eventId) {
   const response = await fetch(`${API_BASE_URL}/events/${eventId}/npcs`);
