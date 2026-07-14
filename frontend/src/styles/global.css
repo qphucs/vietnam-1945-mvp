@@ -1303,4 +1303,21 @@ button:disabled {
     height: 100%;
     background: linear-gradient(90deg, #8f000d, #f2b705);
   }
+  .event-card.locked {
+    opacity: 0.65;
+    filter: grayscale(0.45);
+  }
+
+  .event-card.locked h2,
+  .event-card.locked p {
+    color: #6f6252;
+  }
+
+  .event-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
 }

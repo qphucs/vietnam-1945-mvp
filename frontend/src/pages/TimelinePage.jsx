@@ -1,17 +1,34 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import { getEvents } from "../services/eventService";
+import { getProgress } from "../services/progressService";
 
 function TimelinePage() {
   const [events, setEvents] = useState([]);
+  const [progress, setProgress] = useState(null);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    async function fetchEvents() {
+    async function fetchTimelineData() {
       try {
-        const data = await getEvents();
-        setEvents(data);
+        const [eventData, progressData] = await Promise.all([
+          getEvents(),
+          getProgress(),
+        ]);
+
+        const eventsWithProgress = eventData.map((event) => {
+          const isUnlocked = progressData.unlockedEventIds.includes(event.id);
+
+          return {
+            ...event,
+            status: isUnlocked ? "unlocked" : "locked",
+          };
+        });
+
+        setEvents(eventsWithProgress);
+        setProgress(progressData);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -19,7 +36,7 @@ function TimelinePage() {
       }
     }
 
-    fetchEvents();
+    fetchTimelineData();
   }, []);
 
   return (
@@ -31,14 +48,24 @@ function TimelinePage() {
           <h1 className="stitch-title">Timeline Cách mạng tháng Tám 1945</h1>
 
           <p>
-            Dữ liệu timeline hiện được lấy từ backend Spring Boot thông qua API
-            <strong> /api/events</strong>.
+            Timeline hiện được kết hợp từ backend Events API và Progress API.
+            Các sự kiện sẽ mở khóa theo tiến trình học tập.
           </p>
         </div>
 
+        {progress && (
+          <div className="stitch-card">
+            <span className="stitch-label">Tiến trình hiện tại</span>
+            <h3>{progress.currentStage}</h3>
+            <p>
+              Tổng điểm: <strong>{progress.totalPoints}</strong>
+            </p>
+          </div>
+        )}
+
         {loading && (
           <div className="stitch-card">
-            <p>Đang tải dữ liệu sự kiện...</p>
+            <p>Đang tải dữ liệu timeline...</p>
           </div>
         )}
 

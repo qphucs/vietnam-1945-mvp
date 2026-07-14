@@ -5,38 +5,29 @@ function EventCard({ event, index }) {
 
   return (
     <article className={`event-card stitch-card ${isLocked ? "locked" : ""}`}>
-      <div className="event-date pixel-shadow">
-        <span>Mốc {index + 1}</span>
-        <strong>{event.date}</strong>
+      <div className="event-index pixel-border">
+        {isLocked ? "🔒" : String(index + 1).padStart(2, "0")}
       </div>
 
-      <div className="event-content">
-        <div className="event-top">
-          <h3>{event.title}</h3>
+      <div className="event-card-content">
+        <span className="stitch-label">
+          {event.date} · {isLocked ? "locked" : "unlocked"}
+        </span>
 
-          <span
-            className={`event-status ${
-              isLocked ? "status-locked" : "status-open"
-            }`}
-          >
-            {isLocked ? "Chưa mở khóa" : "Đã mở khóa"}
-          </span>
-        </div>
+        <h2>{event.title}</h2>
 
         <p>{event.shortDescription}</p>
 
-        <div className="event-meta">
+        <div className="event-card-footer">
           <span>📍 {event.location}</span>
-        </div>
 
-        <div className="event-actions">
           {isLocked ? (
-            <button className="stitch-btn secondary" disabled>
+            <button className="stitch-btn secondary" type="button" disabled>
               Chưa mở khóa
             </button>
           ) : (
             <Link className="stitch-btn" to={`/events/${event.id}`}>
-              Khám phá sự kiện
+              Xem sự kiện
             </Link>
           )}
         </div>
