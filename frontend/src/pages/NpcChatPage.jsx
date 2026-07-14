@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getNpcById } from "../services/npcService";
+import { sendChatMessage } from "../services/chatService";
 
 function NpcChatPage() {
   const { npcId } = useParams();
@@ -34,25 +35,41 @@ function NpcChatPage() {
     fetchNpc();
   }, [npcId]);
 
-  function handleSendMessage(event) {
+  async function handleSendMessage(event) {
     event.preventDefault();
 
     if (!input.trim() || !npc) return;
 
+    const currentInput = input;
+
     const userMessage = {
       id: Date.now(),
       sender: "user",
-      text: input,
+      text: currentInput,
     };
 
-    const npcReply = {
-      id: Date.now() + 1,
-      sender: "npc",
-      text: `Đây là phản hồi demo của ${npc.name}. Ở giai đoạn sau, phần này sẽ được kết nối với Gemini API để NPC trả lời thông minh hơn.`,
-    };
-
-    setMessages((prevMessages) => [...prevMessages, userMessage, npcReply]);
+    setMessages((prevMessages) => [...prevMessages, userMessage]);
     setInput("");
+
+    try {
+      const data = await sendChatMessage(npc.id, currentInput);
+
+      const npcReply = {
+        id: Date.now() + 1,
+        sender: "npc",
+        text: data.reply,
+      };
+
+      setMessages((prevMessages) => [...prevMessages, npcReply]);
+    } catch (err) {
+      const errorReply = {
+        id: Date.now() + 1,
+        sender: "npc",
+        text: "Hiện tại NPC chưa thể phản hồi. Hãy kiểm tra backend có đang chạy không.",
+      };
+
+      setMessages((prevMessages) => [...prevMessages, errorReply]);
+    }
   }
 
   if (loading) {
